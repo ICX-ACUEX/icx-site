@@ -20,7 +20,7 @@ const meetingLabel = k === 'virtual_office' ? t(U.bookDemo) : undefined;
 <Hero lang={lang} image={IMG[k]} tag={isProduct ? t(U.solutions) : t(U.services)} title={t(p.title)} text={t(p.subtitle)} small meetingLabel={meetingLabel} />
 
 <section class="sec">
-  <div class="tf-container split">
+  <div class="tf-container split intro">
     <div>
       <h2>{t(p.subtitle)}</h2>
       <p>{t(p.intro)}</p>
@@ -39,7 +39,7 @@ const meetingLabel = k === 'virtual_office' ? t(U.bookDemo) : undefined;
 
 <section class="sec alt">
   <div class="tf-container">
-    <SectionHead tag={t(U.included)} title={t(p.title)} />
+    <SectionHead tag={t(U.included)} title={t(p.title)} dup />
     <div class="grid">
       {p.included.map((i, n) => links[n]
         ? <a class="card" href={links[n]}><div class="in"><h3>{t(i.title)}</h3><p>{t(i.text)}</p><span class="more">{t(U.learnMore)}</span></div></a>
@@ -60,7 +60,7 @@ const meetingLabel = k === 'virtual_office' ? t(U.bookDemo) : undefined;
 {p.faq && (
   <section class="sec alt">
     <div class="tf-container">
-      <SectionHead tag={t(U.faq)} title={t(p.title)} />
+      <SectionHead tag={t(U.faq)} title={t(p.title)} dup />
       <Faq lang={lang} items={p.faq} />
     </div>
   </section>

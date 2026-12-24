@@ -11,12 +11,17 @@ const canObserve = 'IntersectionObserver' in window;
 const burger = $('.burger');
 const menu = $('#menu');
 // Phones and tablets: the open menu fills the screen, so the page behind it stays still.
+// On phones it covers the page completely, so the page behind it is also made inert.
+const phone = matchMedia('(max-width: 600px)');
 const setMenu = (open: boolean) => {
   menu?.classList.toggle('open', open);
   burger?.setAttribute('aria-expanded', String(open));
   document.documentElement.classList.toggle('menu-lock', open);
+  const covers = open && phone.matches;
+  $$('main, footer, .actions').forEach((el) => (el.inert = covers));
 };
 burger?.addEventListener('click', () => setMenu(!menu?.classList.contains('open')));
+phone.addEventListener('change', () => setMenu(false));
 matchMedia('(min-width: 1141px)').addEventListener('change', (e) => e.matches && setMenu(false));
 addEventListener('pageshow', (e) => e.persisted && setMenu(false));
 
@@ -49,6 +54,18 @@ document.addEventListener('keydown', (e) => {
     burger?.focus();
   }
 });
+
+/* ---------- Phone action bar ---------- */
+// Hidden while the page's own buttons (hero, closing block) or the footer are on screen.
+const bar = $('.actions');
+if (bar && canObserve) {
+  const inView = new Set<Element>();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+    bar.classList.toggle('show', inView.size === 0);
+  });
+  $$('.hero .btns, .cta, footer').forEach((el) => io.observe(el));
+}
 
 /* ---------- Short notes (the WhatsApp number is not set yet) ---------- */
 let toastEl: HTMLElement | null = null;

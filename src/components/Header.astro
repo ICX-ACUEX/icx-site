@@ -35,6 +35,8 @@ const servicesOn = services.includes(current as RouteKey);
     </nav>
     <a class="lang" href={switchPath(path, other)} hreflang={other} lang={other}>{t(U.langSwitch)}</a>
     <a class="tf-btn style-1 gold small book" href={href('book')}><span>{t(U.cta_meeting)}</span></a>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label={t(U.menu)}>☰</button>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label={t(U.menu)}>
+      <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="4" x2="17" y2="4" /><line x1="3" y1="10" x2="17" y2="10" /><line x1="3" y1="16" x2="17" y2="16" /></svg>
+    </button>
   </div>
 </header>

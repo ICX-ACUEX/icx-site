@@ -312,21 +312,12 @@ main:focus{outline:0}
 @media(max-width:900px){
   footer .cols{grid-template-columns:1fr 1fr;gap:28px 20px}
   footer .cols>div:first-child{grid-column:1/-1}
-  footer nav a{padding:8px 0}
+  footer a{padding:8px 0}
 }
 @media(max-width:600px){
-  .bar .logo{padding:3px 0}
-  .card img{aspect-ratio:16/9}
-  .head{margin-bottom:30px}
-  .hero .box{padding-block:28px}
+  .bar .logo{padding:2px 0}
   .result p{font-size:16px;line-height:26px}
   .ways li{flex-wrap:wrap;gap:4px 16px}
-}
-@media(max-width:380px){
-  .tf-container{padding-inline:16px}
-  .bar{gap:10px}
-  .lang,.burger{padding:6px 12px}
-  .btns .tf-btn.style-1{padding:12px 20px}
 }
 /* Phones held sideways: the hero fits on screen */
 @media(max-height:500px) and (orientation:landscape){
@@ -336,4 +327,134 @@ main:focus{outline:0}
   .chips{margin-top:16px}
   .sec{padding:56px 0}
   .nf{min-height:0}
+}
+
+/* ---------- Part 4: phones ---------- */
+.burger svg{display:block}
+.actions{display:none}
+@media(max-width:600px){
+body{font-size:16px;line-height:1.75}
+p{font-size:16px;line-height:1.75}
+.tf-container{padding-inline:20px}
+
+/* Header and full-height menu */
+.top{background:var(--bg);backdrop-filter:none}
+.bar{gap:8px;min-height:64px;padding-block:8px}.bar .logo img{height:40px}
+.lang,.burger{height:44px;min-width:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center}
+.burger{padding:0}
+.burger line{transition:transform .2s,opacity .2s;transform-origin:center}
+.burger[aria-expanded=true] line:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] line:nth-child(2){opacity:0}
+.burger[aria-expanded=true] line:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+body{overflow-x:clip}
+html:has(.menu.open){overflow:hidden}
+.menu.open{position:absolute;top:100%;inset-inline:0;height:calc(100dvh - 100%);max-height:none;background:var(--bg);padding:8px 20px 40px;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.menu>a,.drop>button{width:100%;min-height:52px;padding:12px 0;font-size:17px;text-align:start;border-bottom:1px solid var(--line);flex:none}
+.drop{flex:none}
+.drop>button{display:flex;justify-content:space-between;align-items:center}
+.drop>button[aria-expanded=true] span{rotate:180deg}
+.drop .sub,.drop:hover .sub,.drop:focus-within .sub{display:none;padding:4px 0 4px;padding-inline-start:14px;border-bottom:1px solid var(--line)}
+.drop.open .sub{display:block}
+.drop .sub a{min-height:46px;padding:10px 0;font-size:15px;white-space:normal}
+.menu>a.only-m{margin-top:20px;border:0;border-radius:40px;background:var(--gold);color:#08132F;text-align:center}
+
+/* Hero: photo first, text below it, so words never cover faces */
+.hero,.hero.small{display:block;min-height:0;padding:0 0 36px}
+.hero .bgimg{position:relative;display:block;width:100%;height:264px;z-index:0;animation:none;object-position:50% 20%}
+.hero.small .bgimg{height:208px}
+[dir=rtl] .hero:not(.small) .bgimg{object-position:22% 20%}
+[dir=ltr] .hero:not(.small) .bgimg{object-position:78% 20%}
+.hero:before,[dir=rtl] .hero:before{inset:0 0 auto;height:264px;transform:none;z-index:1;background:linear-gradient(180deg,transparent 45%,var(--bg))}
+.hero.small:before{height:208px}
+.hero .tf-container{z-index:2;margin-top:-20px}
+.orb,.hero:after{display:none}
+.hero h1,.hero.small h1{font-size:28px;line-height:1.45;margin-bottom:10px;text-shadow:none;text-wrap:balance}
+.hero p{font-size:16px;margin-bottom:22px;color:#C9D2EC}
+.hero .tag{margin-bottom:8px}
+.hero .box>*{animation:none!important}
+.chips{margin-top:18px;gap:8px}.chips a{min-height:40px;display:inline-flex;align-items:center;animation:none;backdrop-filter:none}
+
+/* Buttons: full width, stacked, comfortable to tap */
+.btns{flex-direction:column;gap:10px}
+.btns .tf-btn,.form .tf-btn{width:100%;min-height:50px}
+.tf-btn.gold,.tf-btn.gold:hover,.tf-btn.navy{box-shadow:none}
+
+/* Rhythm: one alignment, calmer surfaces */
+.sec{padding:40px 0}.sec:before{display:none}
+.sec h2{font-size:23px;line-height:1.5;margin-bottom:12px;text-wrap:balance}
+.sec h3{font-size:17px;margin-bottom:4px}
+.head{text-align:start;margin:0 0 22px}
+.tag{margin-bottom:8px;text-shadow:none}
+.intro h2,.head.dup h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.head.dup .tag{font-family:'Alexandria Variable','IBM Plex Sans Arabic',sans-serif;font-size:21px;color:var(--ink)!important;margin:0}
+.split{gap:16px}
+.hero+.sec{padding-top:8px}
+.list li{padding:14px 0}.list b{margin-bottom:2px}
+.photo{box-shadow:none;border-radius:14px}
+.center{text-align:start}
+.rv{opacity:1;translate:none;transition:none}
+.grid{grid-template-columns:1fr;gap:12px}
+
+/* Text cards become one divided list; photo cards stay as rows */
+.card:not(:has(>img)):not(.pkg){background:none;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.card:not(:has(>img)):not(.pkg) .in{padding:14px 0}
+.card:not(:has(>img)):not(.pkg):after{display:none}
+.grid:has(>.card:not(:has(>img)):not(.pkg)){gap:0}
+.card .in p{margin:0}
+.card:has(>img){flex-direction:row;border-radius:14px}
+.card>img{width:36%;max-width:150px;flex:none;height:auto;aspect-ratio:3/2;align-self:center;margin-inline-start:10px;border-radius:8px}
+.card:has(>img) .in{padding:12px;min-width:0}
+.card p{font-size:14px;line-height:1.65}
+.card:has(>img) .more{display:inline-block;margin-top:6px;font-size:14px}
+
+/* Steps and flow read as a timeline */
+ol.grid{gap:0}
+ol.grid>li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:14px;align-content:start;position:relative;padding-bottom:22px}
+ol.grid>li>.num{grid-row:1/span 3;margin:0;width:32px;height:32px;font-size:14px;box-shadow:0 0 0 1px var(--gold)}
+ol.grid>li>:not(.num){grid-column:2}
+ol.grid>li:not(:last-child):before{content:"";position:absolute;inset-inline-start:15.5px;top:40px;bottom:8px;width:1px;background:var(--line)}
+ol.grid>li p{margin:0}ol.grid>li .recv{margin-top:8px}
+.result{margin-top:4px;padding:18px}
+.flow{align-items:stretch}
+.node{flex-direction:row;width:100%;max-width:none;padding:12px 14px;gap:12px;text-align:start;animation:none}
+.wire{height:12px;align-self:flex-start;margin-inline-start:30px}
+.phone{padding:16px;border-radius:22px;box-shadow:none;min-height:0}
+.faq summary{font-size:16px;min-height:44px;padding:12px 0}.faq details p{margin:-2px 0 14px}
+
+/* Forms */
+.panel{padding:18px}
+.form input:not([type=radio]),.form select{min-height:48px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.form .pick label{min-width:0;min-height:52px;padding:8px 4px;display:flex;flex-direction:column;justify-content:center}
+
+/* Closing block and footer */
+.cta{padding:44px 0;text-align:start;animation:none}
+.cta h2{font-size:23px}.cta .btns{margin-top:18px}
+footer{padding:36px 0 24px}
+footer .cols{grid-template-columns:1fr 1fr;gap:20px 16px}
+footer .cols>div{grid-column:1/-1}
+footer a{padding:10px 0}
+
+/* Action bar: appears once the hero buttons have scrolled away */
+.actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg-alt);border-top:1px solid var(--line);translate:0 100%;visibility:hidden;transition:translate .25s,visibility .25s}
+.actions.show{translate:0 0;visibility:visible}
+.actions>.btns{display:contents}
+.actions .tf-btn{width:100%;min-height:48px;padding:8px 10px;text-align:center}
+.actions .tf-btn span{font-size:15px}
+body:has(.actions.show) .toast{bottom:88px}
+body:has(.menu.open) .actions{translate:0 100%;visibility:hidden}
+}
+
+/* Tablets: the menu button (now an icon) and the language link keep a 44px tap height */
+@media(max-width:1140px){
+.lang,.burger{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+}
+/* Smallest phones: logo, language and menu button stay on one row */
+@media(max-width:380px){
+.bar{gap:6px}.bar .logo{padding:3px 0}.bar .logo img{height:34px}
+.lang{padding:0 10px}
+}
+/* viewport-fit=cover lets the page run under a phone's camera notch when held sideways */
+@media(orientation:landscape){
+.tf-container{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 }

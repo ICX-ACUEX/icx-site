@@ -1,8 +1,8 @@
 ---
-interface Props { tag: string; title: string; text?: string }
-const { tag, title, text } = Astro.props;
+interface Props { tag: string; title: string; text?: string; dup?: boolean }
+const { tag, title, text, dup = false } = Astro.props;
 ---
-<div class="head">
+<div class:list={['head', { dup }]}>
   <span class="tag">{tag}</span>
   <h2>{title}</h2>
   {text && <p>{text}</p>}

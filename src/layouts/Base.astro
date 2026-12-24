@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ActionBar from '../components/ActionBar.astro';
 import { config } from '../config';
 import { switchPath, useLang, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; title: string; description: string; path: string; current?: string; notFound?: boolean }
@@ -18,7 +19,7 @@ const noindex = config.demo || notFound;
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
@@ -49,6 +50,7 @@ const noindex = config.demo || notFound;
     <Header lang={lang} path={path} current={current} />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer lang={lang} />
+    {current !== 'book' && current !== 'contact' && !notFound && <ActionBar lang={lang} />}
     <script>
       import '../scripts/site.ts';
     </script>
