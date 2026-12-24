@@ -21,6 +21,24 @@ const setMenu = (open: boolean) => {
   $$('main, footer, .actions').forEach((el) => (el.inert = covers));
 };
 burger?.addEventListener('click', () => setMenu(!menu?.classList.contains('open')));
+// A tap outside the menu's items closes it: the header bar, the empty part of the
+// full-screen panel on phones, or the page below the menu on tablets. A tap on the page
+// only closes the menu, so it cannot open a link underneath by accident; the header's
+// logo and language link still work as usual.
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!menu?.classList.contains('open')) return;
+    const t = e.target as Element;
+    if (burger?.contains(t) || (menu.contains(t) && t !== menu)) return;
+    setMenu(false);
+    if (!t.closest('header')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },
+  true,
+);
 phone.addEventListener('change', () => setMenu(false));
 matchMedia('(min-width: 1141px)').addEventListener('change', (e) => e.matches && setMenu(false));
 addEventListener('pageshow', (e) => e.persisted && setMenu(false));
