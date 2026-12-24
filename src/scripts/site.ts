@@ -10,11 +10,15 @@ const canObserve = 'IntersectionObserver' in window;
 /* ---------- Menu ---------- */
 const burger = $('.burger');
 const menu = $('#menu');
-burger?.addEventListener('click', () => {
-  const open = !menu?.classList.contains('open');
+// Phones and tablets: the open menu fills the screen, so the page behind it stays still.
+const setMenu = (open: boolean) => {
   menu?.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', String(open));
-});
+  burger?.setAttribute('aria-expanded', String(open));
+  document.documentElement.classList.toggle('menu-lock', open);
+};
+burger?.addEventListener('click', () => setMenu(!menu?.classList.contains('open')));
+matchMedia('(min-width: 1141px)').addEventListener('change', (e) => e.matches && setMenu(false));
+addEventListener('pageshow', (e) => e.persisted && setMenu(false));
 
 const closeDrops = (except?: Element) =>
   $$('.drop.open').forEach((d) => {
@@ -41,8 +45,7 @@ document.addEventListener('keydown', (e) => {
     closeDrops();
     $('button', open)?.focus();
   } else if (menu?.classList.contains('open')) {
-    menu.classList.remove('open');
-    burger?.setAttribute('aria-expanded', 'false');
+    setMenu(false);
     burger?.focus();
   }
 });

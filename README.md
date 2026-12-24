@@ -51,8 +51,7 @@ Also:
 
 ## Deploy
 
-The demo is the Vercel project `icx-site-demo`. It is not connected to GitHub, so a push does not deploy. To publish a change:
+The demo is the Vercel project `icx-site-demo`, connected to this repository:
 
-```sh
-vercel deploy --prod
-```
+- A push to `main` deploys to https://icx-site-demo.vercel.app.
+- A push to any other branch makes a preview deployment, so you can check a change first.
