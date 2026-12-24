@@ -1,0 +1,9 @@
+---
+interface Props { tag: string; title: string; text?: string }
+const { tag, title, text } = Astro.props;
+---
+<div class="head">
+  <span class="tag">{tag}</span>
+  <h2>{title}</h2>
+  {text && <p>{text}</p>}
+</div>

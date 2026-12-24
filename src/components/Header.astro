@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import { config } from '../config';
+import { PILLARS, U, switchPath, useLang, type Lang, type RouteKey } from '../lib/i18n';
+interface Props { lang: Lang; path: string; current?: string }
+const { lang, path, current = '' } = Astro.props;
+const { t, href, name } = useLang(lang);
+// Sitemap: Services (with WhatsApp AI agent and Odoo), Virtual Office, How we work, Insights, About us, Contact.
+const services: RouteKey[] = [...PILLARS, 'whatsapp_agent', 'odoo'];
+const items: [RouteKey, string][] = [
+  ['virtual_office', name('virtual_office')],
+  ['how', t(U.how)],
+  ...(config.showInsights ? ([['insights', t(U.insights)]] as [RouteKey, string][]) : []),
+  ['about', t(U.about)],
+  ['contact', t(U.contact)],
+];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const servicesOn = services.includes(current as RouteKey);
+---
+<header class="top">
+  <div class="tf-container bar">
+    <a class="logo" href={href('home')}>
+      <Image src={img('logo-white')} alt={t(U.siteName)} height={52} densities={[1, 2]} loading="eager" />
+    </a>
+    <nav class="menu" id="menu" aria-label={t(U.menu)}>
+      <div class="drop">
+        <button type="button" class:list={[{ on: servicesOn }]} aria-expanded="false" aria-controls="sub-services">{t(U.services)} <span aria-hidden="true">▾</span></button>
+        <div class="sub" id="sub-services">
+          {services.map((k) => <a href={href(k)} class:list={[{ on: current === k }]} aria-current={current === k ? 'page' : undefined}>{name(k)}</a>)}
+        </div>
+      </div>
+      {items.map(([k, label]) => <a href={href(k)} class:list={[{ on: current === k }]} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+      <a class="only-m" href={href('book')}>{t(U.cta_meeting)}</a>
+    </nav>
+    <a class="lang" href={switchPath(path, other)} hreflang={other} lang={other}>{t(U.langSwitch)}</a>
+    <a class="tf-btn style-1 gold small book" href={href('book')}><span>{t(U.cta_meeting)}</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label={t(U.menu)}>☰</button>
+  </div>
+</header>

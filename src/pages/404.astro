@@ -1,0 +1,27 @@
+---
+// "Page not found", in both languages, with links back to Home and Contact.
+import Base from '../layouts/Base.astro';
+import { P, U, pathFor } from '../lib/i18n';
+const n = P.notFound;
+---
+<Base lang="ar" title={`${n.title.ar} | ${U.siteName.ar}`} description={n.text.ar} path="/" notFound>
+  <section class="sec nf">
+    <div class="tf-container">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>{n.title.ar}</h1>
+      <p>{n.text.ar}</p>
+      <div class="btns">
+        <a class="tf-btn style-1 gold" href={pathFor('ar', 'home')}><span>{U.home.ar}</span></a>
+        <a class="tf-btn style-1 line" href={pathFor('ar', 'contact')}><span>{U.contact.ar}</span></a>
+      </div>
+      <div class="en" lang="en" dir="ltr">
+        <h2>{n.title.en}</h2>
+        <p>{n.text.en}</p>
+        <div class="btns">
+          <a class="tf-btn style-1 line" href={pathFor('en', 'home')}><span>{U.home.en}</span></a>
+          <a class="tf-btn style-1 line" href={pathFor('en', 'contact')}><span>{U.contact.en}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

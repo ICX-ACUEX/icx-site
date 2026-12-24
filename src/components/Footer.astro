@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import { config } from '../config';
+import { PILLARS, PRODUCTS, U, useLang, type Lang, type RouteKey } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, href, name } = useLang(lang);
+const company: RouteKey[] = ['about', 'how', ...(config.showInsights ? (['insights'] as RouteKey[]) : []), 'contact', 'book', 'privacy', 'terms'];
+const label = (k: RouteKey) => (k === 'book' ? t(U.cta_meeting) : t(U[k as 'about']));
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="tf-container">
+    <div class="cols">
+      <div>
+        <Image src={img('logo-white')} alt={t(U.siteName)} height={46} densities={[1, 2]} loading="lazy" />
+        <p>{t(U.footerNote)}</p>
+        {config.email && <p><a href={`mailto:${config.email}`} style="display:inline">{config.email}</a></p>}
+      </div>
+      <nav aria-label={t(U.servicesCol)}>
+        {[...PILLARS, ...PRODUCTS].map((k) => <a href={href(k)}>{name(k)}</a>)}
+      </nav>
+      <nav aria-label={t(U.company)}>
+        {company.map((k) => <a href={href(k)}>{label(k)}</a>)}
+      </nav>
+    </div>
+    <div class="end">© {year} {t(U.siteName)}{config.demo && <Fragment>. {t(U.demoNote)}</Fragment>}</div>
+  </div>
+</footer>

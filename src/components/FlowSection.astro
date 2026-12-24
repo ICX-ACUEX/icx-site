@@ -1,0 +1,22 @@
+---
+import SectionHead from './SectionHead.astro';
+import { U, useLang, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t } = useLang(lang);
+const nodes = U.flowNodes;
+---
+<section class="sec">
+  <div class="tf-container">
+    <SectionHead tag={t(U.flowTag)} title={t(U.flowHead)} />
+    <div class="center"><span class="note">{t(U.illustration)}</span></div>
+    <div class="flow">
+      {nodes.map((n, i) => (
+        <Fragment>
+          {i > 0 && <i class="wire" aria-hidden="true"></i>}
+          <div class="node" style={`--i:${i}`}><span aria-hidden="true">{i + 1}</span>{t(n)}</div>
+        </Fragment>
+      ))}
+    </div>
+  </div>
+</section>

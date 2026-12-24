@@ -1,0 +1,14 @@
+---
+import { useLang, type Lang, type Text } from '../lib/i18n';
+interface Props { lang: Lang; items: { q: Text; a: Text }[] }
+const { lang, items } = Astro.props;
+const { t } = useLang(lang);
+---
+<div class="faq">
+  {items.map((f, i) => (
+    <details open={i === 0}>
+      <summary>{t(f.q)}</summary>
+      <p>{t(f.a)}</p>
+    </details>
+  ))}
+</div>

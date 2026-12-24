@@ -1,0 +1,17 @@
+---
+import { U, useLang, type Lang, type Text } from '../lib/i18n';
+interface Step { title: Text; text: Text; receive?: Text }
+interface Props { lang: Lang; steps: Step[]; showReceive?: boolean }
+const { lang, steps, showReceive = false } = Astro.props;
+const { t } = useLang(lang);
+---
+<ol class="grid" style={`--n:${steps.length}`}>
+  {steps.map((s, i) => (
+    <li>
+      <div class="num" aria-hidden="true">{i + 1}</div>
+      <h3>{t(s.title)}</h3>
+      <p>{t(s.text)}</p>
+      {showReceive && s.receive && <p class="recv"><b>{t(U.youReceive)}:</b> {t(s.receive)}</p>}
+    </li>
+  ))}
+</ol>

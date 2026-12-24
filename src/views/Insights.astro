@@ -1,0 +1,23 @@
+---
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import Cta from '../components/Cta.astro';
+import { config } from '../config';
+import { P, U, articles, useLang, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { t, href } = useLang(lang);
+const p = P.insights;
+const pics = ['governance', 'odoo', 'whatsapp'];
+---
+<Hero lang={lang} image="financial" tag={t(U.insights)} title={t(p.title)} text={t(p.subtitle)} small />
+<section class="sec">
+  <div class="tf-container">
+    {config.demo && <span class="note">{t(p.sampleLabel)}</span>}
+    <p>{t(p.intro)}</p>
+    <div class="grid">
+      {articles().map((a, i) => <Card href={href('insights', a.slug)} title={t(a.title)} text={t(a.summary)} image={pics[i % pics.length]} more={t(U.learnMore)} wide />)}
+    </div>
+  </div>
+</section>
+<Cta lang={lang} />

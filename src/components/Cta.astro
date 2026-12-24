@@ -1,0 +1,14 @@
+---
+import Ctas from './Ctas.astro';
+import { P, useLang, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; meetingLabel?: string }
+const { lang, meetingLabel } = Astro.props;
+const { t } = useLang(lang);
+---
+<section class="cta">
+  <div class="tf-container">
+    <h2>{t(P.home.ctaTitle)}</h2>
+    <p>{t(P.home.ctaText)}</p>
+    <Ctas lang={lang} meetingLabel={meetingLabel} />
+  </div>
+</section>

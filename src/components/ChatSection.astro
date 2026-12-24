@@ -1,0 +1,22 @@
+---
+import { P, U, useLang, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; cls?: string; link?: boolean }
+const { lang, cls = 'alt', link = true } = Astro.props;
+const { t, href, name } = useLang(lang);
+const p = P.whatsapp_agent;
+---
+<section class={`sec ${cls}`}>
+  <div class="tf-container split">
+    <div>
+      <span class="tag">{name('whatsapp_agent')}</span>
+      <h2>{t(p.subtitle)}</h2>
+      <p>{t(p.intro)}</p>
+      {link && <a class="tf-btn style-1 gold" href={href('whatsapp_agent')}><span>{t(U.learnMore)}</span></a>}
+    </div>
+    <div class="phone" role="img" aria-label={t(U.sampleChat)}>
+      <span class="note">{t(U.sampleChat)}</span>
+      {U.chat.map((m, i) => <div class={`msg ${m.from}`} style={`--i:${i}`}>{t(m.text)}</div>)}
+      <div class="typing" aria-hidden="true"><b></b><b></b><b></b></div>
+    </div>
+  </div>
+</section>
