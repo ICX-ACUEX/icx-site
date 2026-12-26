@@ -26,7 +26,9 @@ Node 22.23.4 or newer.
 | Artificial intelligence | `/ai` | `/en/ai` |
 | Diagnostic session | `/diagnostic-session` | `/en/diagnostic-session` |
 
-The addresses of the earlier demo (services, Virtual Office, Insights, About, Contact, Book a call, privacy, terms) redirect to the nearest new page (`vercel.json`).
+Under "More" in the menu and in the footer (Satria's version of 26 December): About us `/about`, Management consulting `/management`, Financial consulting `/financial`, Governance `/governance`, Digital transformation and AI `/digital`, Virtual Office `/virtual-office`, WhatsApp AI agent `/whatsapp-agent`, How we work `/how-we-work`, Insights `/insights`, Contact `/contact`, and in the footer Privacy Policy `/privacy` and Terms of Use `/terms`; each also under `/en`.
+
+The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-ai-agent`, `/book-a-call`, `/insights/…`) redirect to the new page (`vercel.json`).
 
 ## Where things are
 
@@ -39,6 +41,14 @@ The addresses of the earlier demo (services, Virtual Office, Insights, About, Co
 | Styles, fonts, logos | `public/assets/` (Satria's files, unchanged) |
 | Scripts: demos, effects, sound | `public/assets/js/` (Satria's files; `site.js`, `fx.js` and `sound.js` changed for separate pages, see the note at the top of each) |
 | Page not found | `public/404.html` (Satria's) |
+| Smoothness: pausing animations off screen, demo placeholders, loading bar | `public/assets/css/perf.css`, `public/assets/js/perf.js` (ours, not Satria's) |
+
+## Smoothness
+
+- The animated background is drawn only while it is on screen, at about 30 frames a second and at most 1.5x pixel density, and not while the tab is hidden (`site.js`). Decorative CSS animations pause while their section is off screen (`perf.js`).
+- Styles and scripts are loaded with a content hash in their address (`?v=…`, `Base.astro`) and kept by the browser for a year (`vercel.json`): a revisit loads nothing again unless a file changed. Pages themselves are checked with the server on each visit and come back as "not modified" when unchanged; Back and Forward show the page from memory.
+- When the pointer rests on a link, Chrome and Edge prepare that page in advance (speculation rules in `Base.astro`), so it opens at once.
+- The demos the script draws have a shimmering placeholder of the same size until they appear, and a thin gold bar shows at the top if a page takes more than a moment to open.
 
 The English pages are made at build time the way Satria's script did it in the browser: each `data-en` text replaces the Arabic inside its element. So to change a text, edit both the Arabic and its `data-en` in `src/markup/`. Links like `href="#odoo"` in the markup become page addresses (`/odoo`, `/en/odoo`).
 

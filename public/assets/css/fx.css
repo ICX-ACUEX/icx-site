@@ -56,14 +56,10 @@ html .mb i{background:#fff}
 .fx-art svg{position:absolute;inset-inline-end:-6%;top:6%;width:min(620px,70vw);opacity:.16;animation:art-float 11s ease-in-out infinite}
 .fx-art svg path,.fx-slider .big path{transform-box:view-box;transition:transform .8s}
 .fx-art .f0,.big .f0{fill:#2f6fde}.fx-art .f1,.big .f1{fill:#e3a72f}.fx-art .f2,.fx-art .f3,.big .f2,.big .f3{fill:#fff}
-.fx-art svg path{animation:art-open 7s ease-in-out infinite}
 .fx-art .f0,.big .f0{--ox:0px;--oy:-7px}.fx-art .f1,.big .f1{--ox:7px;--oy:0px}.fx-art .f2,.big .f2{--ox:0px;--oy:7px}.fx-art .f3,.big .f3{--ox:-7px;--oy:0px}
-.fx-art svg.line path{fill:none;stroke:#82abff;stroke-width:.5}
-.fx-art svg.c2{inset-inline-end:auto;inset-inline-start:-4%;top:auto;bottom:-12%;width:300px;opacity:.35;animation-delay:-4s}
-.fx-art svg.c3{inset-inline-end:38%;top:-10%;width:200px;opacity:.28;animation-delay:-7s}
 .fx-art i{position:absolute;top:-20%;width:1px;height:140%;background:linear-gradient(transparent,rgba(227,167,47,.55),transparent);transform:rotate(30deg);animation:art-line 9s linear infinite}
 .fx-art i:nth-of-type(2){animation-delay:-3s}.fx-art i:nth-of-type(3){animation-delay:-6s}
-@keyframes art-float{50%{translate:0 -22px;rotate:4deg}}
+@keyframes art-float{50%{translate:0 -22px}}
 @keyframes art-open{0%,55%,100%{transform:none}75%{transform:translate(var(--ox),var(--oy))}}
 @keyframes art-line{from{left:-10%}to{left:110%}}
 
@@ -73,7 +69,7 @@ html .mb i{background:#fff}
 .fx-slider article.s-ai{background:radial-gradient(circle at 25% 50%,#2a3f8f,#060f28 68%)}
 [dir=ltr] .fx-slider article{background-position:right}
 .fx-slider .art{position:absolute;top:50%;inset-inline-end:9%;width:380px;height:380px;margin-top:-210px}
-.fx-slider .big{position:absolute;inset:0;width:100%;height:100%;opacity:.24;animation:art-spin 26s linear infinite}
+.fx-slider .big{position:absolute;inset:0;width:100%;height:100%;opacity:.24}
 .fx-slider .core{position:absolute;inset:108px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(227,167,47,.7);background:rgba(10,24,62,.85);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .fx-slider .core svg{width:58%;height:58%}
 .fx-slider .sat{position:absolute;width:74px;height:74px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(150,175,235,.45);border-radius:16px;background:rgba(16,31,71,.9);box-shadow:0 0 30px rgba(47,111,222,.45);opacity:0;transform:scale(.4);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1.4)}
@@ -82,6 +78,5 @@ html .mb i{background:#fff}
 .fx-slider .sat:nth-of-type(2){top:96px;inset-inline-end:-18px}
 .fx-slider .sat:nth-of-type(3){bottom:4px;inset-inline-start:66px}
 .fx-slider article.on .sat{opacity:1;transform:none;transition-delay:calc(.3s + var(--k)*.18s);animation:art-float 6s ease-in-out infinite;animation-delay:calc(var(--k)*-2s)}
-@keyframes art-spin{to{rotate:360deg}}
 @media(max-width:900px){.fx-slider .art,[dir] .fx-slider .art{left:50%;right:auto;top:34px;margin:0 0 0 -120px;width:240px;height:240px}.fx-slider .core{inset:68px}.fx-slider .sat{width:54px;height:54px}.fx-slider .sat svg{width:32px;height:32px}.fx-slider article{align-items:flex-end;padding-bottom:84px}.fx-slider{height:580px}.fx-art svg.c1{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.fx-art *,.fx-slider .art *{animation:none!important}.fx-slider .sat{opacity:1;transform:none}}

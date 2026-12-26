@@ -60,18 +60,40 @@ function observe() {
   });
 }
 
-/* ---------- animated faceted background ---------- */
+/* ---------- animated faceted background ----------
+   Smoothness (added for the live site): a canvas is drawn only while it is on screen, at most about 30 times a
+   second (the motion is slow, so it looks the same), at no more than 1.5x pixel density, and not at all while the
+   tab is hidden. With "reduce motion" switched on it is drawn once and stays still. */
 const mouse = { x: -999, y: -999 };
-addEventListener("pointermove", (e) => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
+addEventListener(
+  "pointermove",
+  (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  },
+  { passive: true },
+);
+const stillBg = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fields = $$("canvas.bg").map((c) => ({ c, x: c.getContext("2d"), cells: [], seen: false }));
+const bgSeen = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    const f = fields.find((g) => g.c === e.target);
+    if (f) f.seen = e.isIntersecting;
+  });
+  wake();
 });
-const fields = $$("canvas.bg").map((c) => ({ c, x: c.getContext("2d"), cells: [] }));
+fields.forEach((f) => bgSeen.observe(f.c));
+let bgLoop = 0,
+  bgLast = 0;
+function wake() {
+  if (!bgLoop && !document.hidden && fields.some((f) => f.seen)) bgLoop = requestAnimationFrame(draw);
+}
+document.addEventListener("visibilitychange", wake);
 function sizeAll() {
   fields.forEach((f) => {
     const r = f.c.getBoundingClientRect();
     if (!r.width) return;
-    const d = Math.min(devicePixelRatio || 1, 2);
+    const d = Math.min(devicePixelRatio || 1, 1.5);
     f.c.width = r.width * d;
     f.c.height = r.height * d;
     f.x.setTransform(d, 0, 0, d, 0, 0);
@@ -106,8 +128,14 @@ function facet(x, cx, cy, R, ids, fill) {
   x.fill();
 }
 function draw(t) {
-  fields.forEach((f) => {
-    if (!f.w || f.c.offsetParent === null) return;
+  bgLoop = 0;
+  if (document.hidden) return;
+  const on = fields.filter((f) => f.seen && f.w && f.c.offsetParent !== null);
+  if (!on.length) return;
+  if (!stillBg) bgLoop = requestAnimationFrame(draw);
+  if (t - bgLast < 32 && !stillBg) return;
+  bgLast = t;
+  on.forEach((f) => {
     const x = f.x,
       R = f.R,
       b = f.c.getBoundingClientRect();
@@ -139,9 +167,16 @@ function draw(t) {
     x.lineTo(sx + f.h / Math.tan(Math.PI / 3), 0);
     x.stroke();
   });
-  requestAnimationFrame(draw);
 }
-addEventListener("resize", sizeAll);
+let resizing = 0;
+addEventListener("resize", () => {
+  clearTimeout(resizing);
+  resizing = setTimeout(() => {
+    sizeAll();
+    bgLast = 0;
+    wake();
+  }, 150);
+});
 
 /* ---------- demo 1: operating model ---------- */
 const OPC = [280, 372],
@@ -1152,9 +1187,9 @@ function office() {
     ":" +
     String(now.getSeconds()).padStart(2, "0") +
     "  <b>" +
-    d[1].toLowerCase().replace(/ /g, "_") +
+    T(d[0], d[1].toLowerCase().replace(/ /g, "_")) +
     "</b>  " +
-    txt[1];
+    T(txt[0], txt[1]);
   f.appendChild(l);
   while (f.children.length > 5) f.firstChild.remove();
   oT.push(setTimeout(office, 1900));
@@ -1256,7 +1291,9 @@ $("#bookForm")?.addEventListener("submit", (e) => {
       first = first || el;
     }
   });
+  $("#ferr").hidden = ok;
   if (!ok) {
+    $("#res").classList.remove("on");
     first.focus();
     return;
   }
@@ -1299,4 +1336,35 @@ buildOffice();
 restartDemos();
 sizeAll();
 observe();
-requestAnimationFrame(draw);
+wake();
+
+/* ---------- added pages: "More" menu, contact form ---------- */
+const moreBtn = $("#moreBtn");
+if (moreBtn) {
+  const closeMore = () => {
+    moreBtn.parentNode.classList.remove("open");
+    moreBtn.setAttribute("aria-expanded", "false");
+  };
+  moreBtn.onclick = () => moreBtn.setAttribute("aria-expanded", moreBtn.parentNode.classList.toggle("open"));
+  addEventListener("click", (e) => e.target.closest("#moreBtn") || closeMore());
+  addEventListener("keydown", (e) => e.key === "Escape" && closeMore());
+}
+/* the contact form builds a WhatsApp message, like the booking form; it sends nothing by itself */
+$("#ctForm")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = (id) => $("#" + id).value.trim();
+  const bad = ["cName", "cTel", "cMsg"].filter((id) => !v(id) || (id === "cTel" && v(id).replace(/\D/g, "").length < 9));
+  ["cName", "cTel", "cMsg"].forEach((id) => $("#" + id).setAttribute("aria-invalid", bad.includes(id)));
+  $("#cErr").hidden = !bad.length;
+  if (bad.length) return $("#" + bad[0]).focus();
+  const line = (ar, en, id) => (v(id) ? "\n" + T(ar, en) + v(id) : "");
+  const msg =
+    T("السلام عليكم،", "Hello,") +
+    line("الاسم: ", "Name: ", "cName") +
+    line("الشركة: ", "Company: ", "cCo") +
+    line("الجوال: ", "Mobile: ", "cTel") +
+    line("البريد: ", "Email: ", "cMail") +
+    line("الخدمة: ", "Service: ", "cSvc") +
+    line("الرسالة: ", "Message: ", "cMsg");
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});

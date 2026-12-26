@@ -17,13 +17,26 @@ import odooHtml from '../markup/odoo.html?raw';
 import projectsHtml from '../markup/projects.html?raw';
 import aiHtml from '../markup/ai.html?raw';
 import bookHtml from '../markup/book.html?raw';
+import aboutHtml from '../markup/about.html?raw';
+import managementHtml from '../markup/management.html?raw';
+import financialHtml from '../markup/financial.html?raw';
+import governanceHtml from '../markup/governance.html?raw';
+import digitalHtml from '../markup/digital.html?raw';
+import virtualOfficeHtml from '../markup/virtual-office.html?raw';
+import whatsappAgentHtml from '../markup/whatsapp-agent.html?raw';
+import howWeWorkHtml from '../markup/how-we-work.html?raw';
+import insightsHtml from '../markup/insights.html?raw';
+import contactHtml from '../markup/contact.html?raw';
+import privacyHtml from '../markup/privacy.html?raw';
+import termsHtml from '../markup/terms.html?raw';
 
 export type Lang = 'ar' | 'en';
 export const LANGS: readonly Lang[] = ['ar', 'en'];
 
 /**
- * The pages of the sitemap of 26 December 2026. The key is the section name in Satria's design
- * (#home, #consulting …); `path` is the page address after the language prefix; `name` is the menu label.
+ * The pages: the six of the sitemap of 26 December 2026, then the ones Satria added under "More" (menu and
+ * footer). The key is the section name in Satria's design (#home, #consulting …); `path` is the page address
+ * after the language prefix; `name` is the page name, as in the menu.
  */
 export const PAGES = {
   home: { path: '', name: { ar: 'الرئيسية', en: 'Home' } },
@@ -32,6 +45,18 @@ export const PAGES = {
   projects: { path: 'integration', name: { ar: 'التكامل والمشاريع', en: 'Integration & projects' } },
   ai: { path: 'ai', name: { ar: 'الذكاء الاصطناعي', en: 'Artificial intelligence' } },
   book: { path: 'diagnostic-session', name: { ar: 'جلسة تشخيص', en: 'Diagnostic session' } },
+  about: { path: 'about', name: { ar: 'من نحن', en: 'About us' } },
+  management: { path: 'management', name: { ar: 'الاستشارات الإدارية', en: 'Management consulting' } },
+  financial: { path: 'financial', name: { ar: 'الاستشارات المالية', en: 'Financial consulting' } },
+  governance: { path: 'governance', name: { ar: 'الحوكمة', en: 'Governance' } },
+  digital: { path: 'digital', name: { ar: 'التحول الرقمي والذكاء الاصطناعي', en: 'Digital transformation and AI' } },
+  'virtual-office': { path: 'virtual-office', name: { ar: 'المكتب الافتراضي', en: 'Virtual Office' } },
+  'whatsapp-agent': { path: 'whatsapp-agent', name: { ar: 'وكيل واتساب الذكي', en: 'WhatsApp AI agent' } },
+  'how-we-work': { path: 'how-we-work', name: { ar: 'كيف نعمل', en: 'How we work' } },
+  insights: { path: 'insights', name: { ar: 'رؤى ومقالات', en: 'Insights' } },
+  contact: { path: 'contact', name: { ar: 'تواصل معنا', en: 'Contact' } },
+  privacy: { path: 'privacy', name: { ar: 'سياسة الخصوصية', en: 'Privacy Policy' } },
+  terms: { path: 'terms', name: { ar: 'الشروط والأحكام', en: 'Terms of Use' } },
 } as const;
 export type PageKey = keyof typeof PAGES;
 export const PAGE_KEYS = Object.keys(PAGES) as PageKey[];
@@ -43,6 +68,18 @@ const MARKUP: Record<PageKey, string> = {
   projects: projectsHtml,
   ai: aiHtml,
   book: bookHtml,
+  about: aboutHtml,
+  management: managementHtml,
+  financial: financialHtml,
+  governance: governanceHtml,
+  digital: digitalHtml,
+  'virtual-office': virtualOfficeHtml,
+  'whatsapp-agent': whatsappAgentHtml,
+  'how-we-work': howWeWorkHtml,
+  insights: insightsHtml,
+  contact: contactHtml,
+  privacy: privacyHtml,
+  terms: termsHtml,
 };
 
 /** The four practice pages shown in the slider on Home, in Satria's order. */
@@ -98,11 +135,11 @@ export function buildPage(lang: Lang, key: PageKey): BuiltPage {
   const prepare = (html: string) => links(fill(localize(html, lang), vars), lang);
 
   let main = prepare(MARKUP[key]);
-  // The current page is marked in the menu; the diagnostic session has the gold button there instead of a menu item.
-  const menu = prepare(navHtml);
-  const nav = menu.includes(`data-r="${key}"`)
-    ? replaceOnce(menu, `data-r="${key}"`, `data-r="${key}" class="on" aria-current="page"`)
-    : replaceOnce(menu, `class="btn" href="${pathFor(lang, key)}"`, `class="btn" href="${pathFor(lang, key)}" aria-current="page"`);
+  // The current page is marked in the menu (privacy and terms are only in the footer). The diagnostic session is
+  // also the gold button.
+  let nav = prepare(navHtml);
+  if (nav.includes(`data-r="${key}"`)) nav = replaceOnce(nav, `data-r="${key}"`, `data-r="${key}" class="on" aria-current="page"`);
+  if (key === 'book') nav = replaceOnce(nav, `class="btn" href="${pathFor(lang, key)}"`, `class="btn" href="${pathFor(lang, key)}" aria-current="page"`);
   const footer = prepare(footerHtml);
   let slides: Slide[] | undefined;
 
@@ -179,7 +216,7 @@ export function localize(html: string, lang: Lang): string {
 
 /** Satria's links between sections (#odoo) become page addresses (/odoo or /en/odoo). */
 function links(html: string, lang: Lang): string {
-  return html.replace(/href="#(home|consulting|odoo|projects|ai|book)"/g, (_, k: PageKey) => `href="${pathFor(lang, k)}"`);
+  return html.replace(/href="#([a-z-]+)"/g, (m, k: string) => (k in PAGES ? `href="${pathFor(lang, k as PageKey)}"` : m));
 }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

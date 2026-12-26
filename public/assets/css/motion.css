@@ -54,3 +54,13 @@ html .reg td:last-child,html .reg th:last-child{width:110px;white-space:nowrap}
 .sec li:hover{translate:6px 0}
 [dir=rtl] .sec li:hover{translate:-6px 0}
 @media(prefers-reduced-motion:reduce){.stp.mo-on{transform:none}}
+
+html .notice h3{color:#fff}
+html .res #copyBtn{color:#fff;box-shadow:inset 0 0 0 2px rgba(150,175,235,.55)}
+.writeus{margin-top:24px;color:#c4d0ee;font-size:15.5px}
+.writeus b{color:#fff}
+.ferr{margin:0 0 12px;color:#ff9b96;font-size:15px}
+.ferr[hidden]{display:none}
+html[dir=rtl] .feed{direction:rtl;text-align:right}
+.feed div{white-space:normal;flex:none}
+.feed b{margin-inline:6px;unicode-bidi:isolate}

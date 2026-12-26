@@ -19,7 +19,7 @@
     const box = document.createElement("div");
     box.className = "fx-art";
     box.setAttribute("aria-hidden", "true");
-    box.innerHTML = cube("c1") + cube("c2 line") + cube("c3 line") + "<i></i><i></i><i></i>";
+    box.innerHTML = cube("c1") + "<i></i><i></i><i></i>";
     head.prepend(box);
   });
 

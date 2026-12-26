@@ -6,32 +6,27 @@
   "redirects": [
     {
       "source": "/services/management",
-      "destination": "/advisory",
+      "destination": "/management",
       "permanent": false
     },
     {
       "source": "/services/financial",
-      "destination": "/advisory",
+      "destination": "/financial",
       "permanent": false
     },
     {
       "source": "/services/governance",
-      "destination": "/advisory",
+      "destination": "/governance",
       "permanent": false
     },
     {
       "source": "/services/digital",
-      "destination": "/integration",
+      "destination": "/digital",
       "permanent": false
     },
     {
       "source": "/whatsapp-ai-agent",
-      "destination": "/ai",
-      "permanent": false
-    },
-    {
-      "source": "/virtual-office",
-      "destination": "/ai",
+      "destination": "/whatsapp-agent",
       "permanent": false
     },
     {
@@ -40,68 +35,33 @@
       "permanent": false
     },
     {
-      "source": "/contact",
-      "destination": "/diagnostic-session",
-      "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/how-we-work",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/insights",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/insights/:slug",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/privacy",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/terms",
-      "destination": "/",
+      "destination": "/insights",
       "permanent": false
     },
     {
       "source": "/en/services/management",
-      "destination": "/en/advisory",
+      "destination": "/en/management",
       "permanent": false
     },
     {
       "source": "/en/services/financial",
-      "destination": "/en/advisory",
+      "destination": "/en/financial",
       "permanent": false
     },
     {
       "source": "/en/services/governance",
-      "destination": "/en/advisory",
+      "destination": "/en/governance",
       "permanent": false
     },
     {
       "source": "/en/services/digital",
-      "destination": "/en/integration",
+      "destination": "/en/digital",
       "permanent": false
     },
     {
       "source": "/en/whatsapp-ai-agent",
-      "destination": "/en/ai",
-      "permanent": false
-    },
-    {
-      "source": "/en/virtual-office",
-      "destination": "/en/ai",
+      "destination": "/en/whatsapp-agent",
       "permanent": false
     },
     {
@@ -110,38 +70,8 @@
       "permanent": false
     },
     {
-      "source": "/en/contact",
-      "destination": "/en/diagnostic-session",
-      "permanent": false
-    },
-    {
-      "source": "/en/about",
-      "destination": "/en",
-      "permanent": false
-    },
-    {
-      "source": "/en/how-we-work",
-      "destination": "/en",
-      "permanent": false
-    },
-    {
-      "source": "/en/insights",
-      "destination": "/en",
-      "permanent": false
-    },
-    {
       "source": "/en/insights/:slug",
-      "destination": "/en",
-      "permanent": false
-    },
-    {
-      "source": "/en/privacy",
-      "destination": "/en",
-      "permanent": false
-    },
-    {
-      "source": "/en/terms",
-      "destination": "/en",
+      "destination": "/en/insights",
       "permanent": false
     }
   ],
@@ -173,6 +103,39 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }

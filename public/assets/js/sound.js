@@ -91,6 +91,13 @@
   });
 
   paint();
-  document.body.appendChild(toggle);
+  var small = window.matchMedia('(max-width: 900px)');
+  function place() {
+    var bar = document.querySelector('.nav .r');
+    if (small.matches && bar) bar.insertBefore(toggle, bar.firstChild);
+    else document.body.appendChild(toggle);
+  }
+  small.addEventListener('change', place);
+  place();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

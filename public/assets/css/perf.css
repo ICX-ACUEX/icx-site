@@ -1,0 +1,76 @@
+/* Smoothness (added for the live site, not part of Satria's design files).
+   Works with assets/js/perf.js. */
+
+/* Decorative animations stop while their section is off screen (perf.js sets data-off), so the browser does not
+   keep repainting parts of the page nobody sees. They carry on from where they were when the section comes back. */
+[data-off],
+[data-off] *,
+[data-off] *::before,
+[data-off] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Placeholders for the demos that the script draws (the Odoo diagram, the agent list, the chat …): they hold the
+   space and shimmer until the content is there, so nothing jumps when it appears. */
+#opSvg:empty,
+#opReg:empty,
+#dirHome:empty,
+#rosL:empty,
+#rosS:empty,
+#dayBar:empty,
+#msgs:empty,
+#office:empty,
+#feed:empty,
+#mxOut:empty {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(100deg, rgba(150, 175, 235, 0.06) 30%, rgba(150, 175, 235, 0.14) 50%, rgba(150, 175, 235, 0.06) 70%) 0 0 / 300% 100%;
+  animation: icx-skeleton 1.4s linear infinite;
+}
+#opSvg:empty { min-height: 520px; }
+#opReg:empty { min-height: 168px; }
+#dirHome:empty { min-height: 386px; }
+#rosL:empty { min-height: 544px; }
+#rosS:empty { min-height: 612px; }
+#dayBar:empty { min-height: 78px; }
+#msgs:empty { min-height: 430px; }
+#office:empty { min-height: 507px; }
+#feed:empty { min-height: 120px; }
+#mxOut:empty { min-height: 55px; }
+@media (max-width: 900px) {
+  #opSvg:empty,
+  #dirHome:empty,
+  #rosL:empty,
+  #rosS:empty,
+  #msgs:empty,
+  #office:empty { min-height: 320px; }
+}
+@keyframes icx-skeleton {
+  to { background-position: -150% 0; }
+}
+
+/* Loading bar: appears at the top only when the next page takes a moment to open. */
+.icx-loading {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 10000;
+  height: 3px;
+  background: #e3a72f;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+}
+[dir="rtl"] .icx-loading { transform-origin: right; }
+.icx-loading.go {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 6s cubic-bezier(0.08, 0.7, 0.1, 1), opacity 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #opSvg:empty, #opReg:empty, #dirHome:empty, #rosL:empty, #rosS:empty,
+  #dayBar:empty, #msgs:empty, #office:empty, #feed:empty, #mxOut:empty { animation: none; }
+  .icx-loading.go { transition: opacity 0.2s; transform: scaleX(1); }
+}

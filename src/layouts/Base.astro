@@ -1,6 +1,9 @@
 ---
 // One page of the site: Satria's head, menu and footer around the page's own content.
 // Styles and scripts are Satria's files in public/assets, loaded in the same order as in his index.html.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { config } from '../config';
 import { pathFor, type BuiltPage } from '../lib/site';
 
@@ -13,6 +16,29 @@ const site = Astro.site ?? new URL('https://icx-site-demo.vercel.app');
 const abs = (p: string) => new URL(p, site).href;
 /** JSON that is safe inside a script element. */
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+
+/**
+ * A file in public/ with its content hash added (?v=…): the browser keeps these files for a year (vercel.json)
+ * and asks for a file again only when it has changed, because a new version gets a new address.
+ */
+const versioned = (p: string) =>
+  `${p}?v=${createHash('sha256').update(readFileSync(join(process.cwd(), 'public', p))).digest('hex').slice(0, 10)}`;
+const styles = ['fonts', 'site', 'dark', 'fx', 'motion', 'pages', 'perf'].map((n) => versioned(`/assets/css/${n}.css`));
+const scripts = ['site', 'fx', 'motion', 'sound', 'perf'].map((n) => versioned(`/assets/js/${n}.js`));
+/** The fonts the top of the page needs first, so the text does not change shape as they arrive. */
+const fonts =
+  lang === 'ar'
+    ? ['ibm-plex-sans-arabic-arabic-400-normal', 'kufam-arabic-700-normal']
+    : ['montserrat-latin-400-normal', 'montserrat-latin-700-normal'];
+/** The next page is prepared while the visitor rests the pointer on its link, so it opens at once (Chrome, Edge). */
+const speculation = {
+  prerender: [
+    {
+      where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '[target], [download]' } }] },
+      eagerness: 'moderate',
+    },
+  ],
+};
 
 const settings = `const CONFIG = ${json({ whatsapp: config.whatsapp, phoneText: config.phoneText, email: config.email })}, PATHS = ${json({ book: pathFor(lang, 'book'), ai: pathFor(lang, 'ai') })};`;
 
@@ -60,11 +86,9 @@ const structured = {
     <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/assets/css/fonts.css" />
-    <link rel="stylesheet" href="/assets/css/site.css" />
-    <link rel="stylesheet" href="/assets/css/dark.css" />
-    <link rel="stylesheet" href="/assets/css/fx.css" />
-    <link rel="stylesheet" href="/assets/css/motion.css" />
+    {fonts.map((f) => <link rel="preload" href={`/assets/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <script is:inline type="speculationrules" set:html={json(speculation)} />
     {key === 'home' && <script is:inline type="application/ld+json" set:html={json(structured)} />}
   </head>
   <body>
@@ -73,9 +97,6 @@ const structured = {
     <Fragment set:html={page.footer} />
     {page.slides && <script is:inline type="application/json" id="fx-slides" set:html={json(page.slides)} />}
     <script is:inline set:html={settings} />
-    <script is:inline src="/assets/js/site.js"></script>
-    <script is:inline src="/assets/js/fx.js"></script>
-    <script is:inline src="/assets/js/motion.js"></script>
-    <script is:inline src="/assets/js/sound.js"></script>
+    {scripts.map((src) => <script is:inline src={src} />)}
   </body>
 </html>
