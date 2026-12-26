@@ -1,0 +1,143 @@
+html body{background:#060f28;color:#e6ebfb}
+html body{color:#eef2ff;background:#101f47}
+html .tint{background:#0a1638}
+html .ey{color:#82abff}
+html .lead{color:#a9b8de}
+html .mb i{background:#101f47}
+html .col{border-top:3px solid #3f72e0}
+html .col > p{color:#a9b8de}
+html .col li{border-bottom:1px solid rgba(150,175,235,.2)}
+html .col li span{color:#a9b8de}
+html .evi{border-top:1px solid rgba(150,175,235,.2);border-bottom:1px solid rgba(150,175,235,.2)}
+html .evi b{color:#eef2ff}
+html .evi p{color:#eef2ff}
+html .evi small{color:#a9b8de}
+html .notice{background:#0a1638}
+html .notice .k{color:#82abff}
+html .notice p{color:#a9b8de}
+html .notice small{color:#a9b8de}
+html .pts li{border-bottom:1px solid rgba(150,175,235,.2)}
+html .reg{background:#101f47}
+html .reg th{color:#a9b8de;border-bottom:2px solid #3f72e0}
+html .reg td{border-bottom:1px solid rgba(150,175,235,.2)}
+html .reg tr:hover td{background:#0d1a3f}
+html .reg td:first-child{color:#82abff}
+html .reg td:nth-child(2) span,html .reg td:nth-child(3){color:#a9b8de}
+@media (max-width: 760px){html .reg tr{border-bottom:6px solid #0a1638}
+}
+html .dec{background:#101f47;color:#eef2ff}
+html .dec small{color:#82abff}
+html .dec .st{color:#a9b8de}
+html .opreg{background:#101f47;color:#eef2ff}
+html .opreg div{border-bottom:1px solid rgba(150,175,235,.2)}
+html .opreg small{color:#82abff}
+html .cred{background:#101f47;border-bottom:1px solid rgba(150,175,235,.2)}
+html .cred .wrap > div{border-inline-start:1px solid rgba(150,175,235,.2);color:#a9b8de}
+html .cred b{color:#eef2ff}
+html .stmt p{color:#a9b8de}
+html .prin div{border-top:1px solid rgba(150,175,235,.2)}
+html .prin div:before{color:#82abff}
+html .prin span{color:#a9b8de}
+html .prac{border-top:1px solid rgba(150,175,235,.2);border-bottom:1px solid rgba(150,175,235,.2)}
+html .prac-l button{border-bottom:1px solid rgba(150,175,235,.2)}
+html .prac-l button.on{color:#eef2ff}
+html .prac-r{border-inline-start:1px solid rgba(150,175,235,.2)}
+html .pp p{color:#a9b8de}
+html .pp li{border-bottom:1px solid rgba(150,175,235,.2)}
+html .pp a{color:#82abff}
+html .terms{border-top:2px solid #3f72e0}
+html .terms a{border-bottom:1px solid rgba(150,175,235,.2)}
+html .terms i{color:#82abff}
+html .terms p{color:#a9b8de}
+html .terms .pr{color:#eef2ff}
+html .terms small{color:#a9b8de}
+html .dir{border-top:2px solid #3f72e0}
+html .dir a{border-bottom:1px solid rgba(150,175,235,.2)}
+html .dir a:hover b{color:#82abff}
+html .dir i{color:#82abff}
+html .dir span{color:#a9b8de}
+html .stg .s{border-top:3px solid rgba(150,175,235,.2);background:#101f47}
+html .stg .s b{color:#82abff}
+html .stg .s p{color:#a9b8de}
+html .mx{background:#101f47;border:1px solid rgba(150,175,235,.2)}
+html .mx td{border-bottom:1px solid rgba(150,175,235,.2)}
+html .mx .out{background:#0a1638}
+html .map{border-top:2px solid #3f72e0}
+html .map div{border-bottom:1px solid rgba(150,175,235,.2)}
+html .map span{color:#a9b8de}
+html .scn{border-top:2px solid #3f72e0}
+html .scn div{border-bottom:1px solid rgba(150,175,235,.2)}
+html .scn div:hover{background:#0d1a3f}
+html .scn i{color:#82abff}
+html .scn span{color:#a9b8de}
+html .tags em{border:1px solid rgba(150,175,235,.2);background:#101f47;color:#eef2ff}
+html .tl:before{background:rgba(255,255,255,.14)}
+html .tl span{color:#a9b8de}
+html .msgs{background:#132452}
+html .m.a{background:#101f47}
+html .dk{background:#101f47;border:1px solid rgba(150,175,235,.2)}
+html .dk h4 i{background:rgba(255,255,255,.14)}
+html .dk p{color:#a9b8de}
+html .dk small{color:#82abff}
+html .vid{background:repeating-linear-gradient(120deg,#132452 0 2px,#0d1a3f 2px 26px);color:#a9b8de}
+html .vid i:after{border-left:22px solid #101f47}
+html .cp{background:#101f47;border-top:3px solid rgba(150,175,235,.2)}
+html .cp small{color:#82abff}
+html .paper{background:#17264f;border:1px solid rgba(150,175,235,.2)}
+html .paper u{background:rgba(255,255,255,.14)}
+html .fl div{border-bottom:1px solid rgba(150,175,235,.2)}
+html .fl span{color:#a9b8de}
+html .chip{background:#0a1638;color:#a9b8de}
+html .vr{color:#a9b8de}
+html .ba{background:#101f47}
+html .ba th{border-bottom:2px solid #3f72e0;color:#a9b8de}
+html .ba th:nth-child(3){color:#eef2ff}
+html .ba td{border-bottom:1px solid rgba(150,175,235,.2)}
+html .ba td:nth-child(2){color:#a9b8de}
+@media (max-width: 860px){html .ba tr{border-bottom:6px solid #0a1638}
+}
+html .ros-l{border-top:2px solid #3f72e0}
+html .ros-l button{border-bottom:1px solid rgba(150,175,235,.2);color:#8393bd}
+html .ros-l button.on{color:#eef2ff}
+html .ros-l button.on small{color:#82abff}
+html .ros-s{background:#101f47;border:1px solid rgba(150,175,235,.2);border-top:5px solid #3f72e0}
+html .ros-s header{border-bottom:1px solid rgba(150,175,235,.2)}
+html .ros-s header small{color:#82abff}
+html .ros-s dl{border-bottom:1px solid rgba(150,175,235,.2)}
+html .ros-s dt{color:#a9b8de}
+html .ros-b h4{color:#82abff}
+html .ros-b ol li{border-bottom:1px solid rgba(150,175,235,.2)}
+html .ros-b ol li:before{color:#82abff}
+html .hum li{border-bottom:1px solid rgba(150,175,235,.2)}
+html .kp span{border:1px solid rgba(150,175,235,.2)}
+html .ros-s .ft{border-top:1px solid rgba(150,175,235,.2);color:#a9b8de}
+html .ros-s .ft a{color:#82abff}
+html .dbar .wk em{color:#82abff}
+html .dbar span{color:#a9b8de}
+html .dbar b{background:#101f47}
+html .dbar b.on{border-color:#3f72e0}
+html .dayt{background:#101f47}
+html .dayt th{color:#a9b8de;border-bottom:2px solid #3f72e0}
+html .dayt td{border-bottom:1px solid rgba(150,175,235,.2)}
+html .dayt tr.now td{background:#1b2a55}
+html .dayt td:first-child{color:#eef2ff}
+html .st.s0{background:#0a1638;color:#eef2ff}
+html .st.s2,html .st.s3{background:#173066;color:#a9c6ff}
+html .st.s4{border:1px solid rgba(150,175,235,.2);color:#a9b8de}
+html .lad div{border-top:4px solid #3f72e0;color:#eef2ff}
+html .lad small{color:#82abff}
+html .lad span{color:#a9b8de}
+html .ret{border-top:2px solid #3f72e0}
+html .ret div{border-bottom:1px solid rgba(150,175,235,.2)}
+html .ret span{color:#a9b8de}
+@media (max-width: 980px){html .ros-l button{border:1px solid rgba(150,175,235,.2);background:#101f47}
+html .ros-l button.on{border-color:#3f72e0}
+}
+@media (max-width: 760px){html .dayt tr{border-bottom:6px solid #0a1638}
+}
+html .form{background:#101f47;border:1px solid rgba(150,175,235,.2)}
+html .f input,html .f select,html .f textarea{border:1.5px solid rgba(150,175,235,.2);background:#0a1638}
+html .f input:focus,html .f select:focus,html .f textarea:focus{background:#101f47}
+html .res{background:#0a1638}
+html .res pre{background:#101f47;border:1px solid rgba(150,175,235,.2)}
+html .res small{color:#a9b8de}

@@ -1,0 +1,56 @@
+/* risk labels: the Medium label shared a class name with the chat bubbles */
+html .sev,html .sev.m{display:inline-block;max-width:none;min-width:78px;text-align:center;padding:4px 12px;border-radius:999px;font-size:12px;line-height:1.6;animation:none}
+html .reg td:last-child,html .reg th:last-child{width:110px;white-space:nowrap}
+
+.mo-intro{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 45%,#15367c,#060f28 70%);cursor:pointer;transition:opacity .55s,clip-path .55s}
+.mo-intro.out{opacity:0;clip-path:inset(0 0 100% 0);pointer-events:none}
+.mo-intro svg{width:min(420px,76vw);height:auto;overflow:visible}
+.mo-intro i{height:3px;width:min(300px,60vw);background:linear-gradient(90deg,#2f6fde,#e3a72f);transform:scaleX(0);animation:mo-line 1.1s .7s forwards}
+.mo-intro svg>g:first-child path{animation:mo-face .8s cubic-bezier(.2,.9,.25,1.3) both}
+.mo-intro svg>g:first-child path:nth-child(1){--fx:0;--fy:-90px}
+.mo-intro svg>g:first-child path:nth-child(2){--fx:90px;--fy:0;animation-delay:.1s}
+.mo-intro svg>g:first-child path:nth-child(3){--fx:0;--fy:90px;animation-delay:.2s}
+.mo-intro svg>g:first-child path:nth-child(4){--fx:-90px;--fy:0;animation-delay:.3s}
+.mo-intro svg>g:last-child path{animation:mo-letter .5s both;animation-delay:.75s}
+.mo-intro svg>g:last-child path:nth-child(n+3){animation-delay:.9s}
+.mo-intro svg>g:last-child path:nth-child(n+4){animation-delay:1.05s}
+@keyframes mo-face{from{opacity:0;transform:translate(var(--fx),var(--fy))}}
+@keyframes mo-letter{from{opacity:0;transform:translateY(14px)}}
+@keyframes mo-line{to{transform:scaleX(1)}}
+.nav .lg svg{overflow:visible}
+.nav .lg svg>g:first-child path{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nav .lg:hover svg>g:first-child path:nth-child(1){transform:translateY(-9px)}
+.nav .lg:hover svg>g:first-child path:nth-child(2){transform:translateX(9px)}
+.nav .lg:hover svg>g:first-child path:nth-child(3){transform:translateY(9px)}
+.nav .lg:hover svg>g:first-child path:nth-child(4){transform:translateX(-9px)}
+
+.mw{display:inline-block;opacity:0;transform:translateY(.7em) rotate(3deg);filter:blur(6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.3),filter .5s;transition-delay:calc(var(--w)*55ms)}
+.mo-go .mw{opacity:1;transform:none;filter:none}
+
+.hero .opm,.hero .g>div:first-child{translate:calc(var(--px,0)*18px) calc(var(--py,0)*14px);transition:translate .25s ease-out}
+.hero .opm{translate:calc(var(--px,0)*-30px) calc(var(--py,0)*-22px)}
+.fx-bg{translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-16px);scale:1.05}
+.btn{transition:translate .2s,background .2s,box-shadow .2s}
+.mo-glow{position:fixed;left:-220px;top:-220px;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(110,160,255,.11),transparent 65%);mix-blend-mode:screen}
+
+.stp{cursor:pointer;transition:transform .35s,opacity .35s}
+.stp b{transition:transform .35s,filter .35s}
+.stp.mo-on{transform:translateY(-10px)}
+.stp.mo-on b{transform:scale(1.4);filter:drop-shadow(0 0 14px #e3a72f)}
+.stp.mo-done b{filter:brightness(1.1) drop-shadow(0 0 6px rgba(227,167,47,.7))}
+#steps .stp:not(.mo-on){opacity:.72}
+
+.reg tbody tr{transition:background .25s,box-shadow .25s}
+.reg tbody tr:hover{background:rgba(47,111,222,.16);box-shadow:inset 4px 0 0 #e3a72f}
+[dir=rtl] .reg tbody tr:hover{box-shadow:inset -4px 0 0 #e3a72f}
+.mo-filter{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 18px}
+.mo-filter button{border:1px solid rgba(150,175,235,.35);background:transparent;color:#eef2ff;border-radius:999px;padding:8px 18px;font:600 14px/1.4 inherit;font-family:inherit;cursor:pointer;transition:background .25s,transform .25s}
+.mo-filter button:hover{transform:translateY(-2px)}
+.mo-filter button[aria-pressed=true]{background:#e3a72f;border-color:#e3a72f;color:#0e2659}
+.mo-filter b{margin-inline-start:6px}
+.mo-row{animation:mo-row .5s both;animation-delay:calc(var(--w)*45ms)}
+@keyframes mo-row{from{opacity:0;transform:translateY(16px)}}
+.sec li{transition:translate .25s}
+.sec li:hover{translate:6px 0}
+[dir=rtl] .sec li:hover{translate:-6px 0}
+@media(prefers-reduced-motion:reduce){.stp.mo-on{transform:none}}

@@ -1,0 +1,449 @@
+<main class="page on" id="p-ai">
+  <section class="ph">
+    <canvas class="bg"></canvas>
+    <div class="wrap">
+      <div class="ey" style="color: var(--yellow)" data-en="Artificial intelligence">الذكاء الاصطناعي</div>
+      <h1 data-en="AI agents take on the recurring work of every department, <em>and the decision remains yours</em>.">
+        وكلاء ذكاء اصطناعي يتولّون العمل المتكرر في كل إدارة، <em>ويبقى القرار لكم</em>.
+      </h1>
+      <p
+        data-en="In sales, marketing, customer care, finance, supply, human resources and task follow-up. They work inside your enterprise system and through WhatsApp, under defined permissions and human approval. The demonstrations below use illustrative data; in the diagnostic session they are shown on a working system."
+      >
+        في المبيعات والتسويق وخدمة العملاء والمالية والإمداد والموارد البشرية ومتابعة المهام. يعملون داخل نظامكم المؤسسي وعبر واتساب، ضمن صلاحيات محددة واعتماد بشري.
+        العروض أدناه ببيانات توضيحية، وفي جلسة التشخيص تُعرض على نظام عامل.
+      </p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="ey rv" data-en="Agents by department">الوكلاء حسب الإدارة</div>
+      <h2 class="rv" data-en="An agent for each department, and a job description for each agent.">لكل إدارة وكيل، ولكل وكيل وصف وظيفي.</h2>
+      <p
+        class="lead rv"
+        data-en="Before an agent starts work we define its duties, the limits of its authority and what it must refer to a person, as is done for any employee. The descriptions below are typical scopes, adjusted for each company."
+      >
+        قبل تشغيل الوكيل نحدّد مهامه وحدود صلاحيته وما يحيله إلى الإنسان، كما يُحدَّد ذلك لأي موظف. الأوصاف أدناه نطاقات نموذجية تُعدَّل بحسب المنشأة.
+      </p>
+      <div class="ros rv">
+        <div class="ros-l" id="rosL"></div>
+        <article class="ros-s" id="rosS"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="ey rv" data-en="A working day">يوم عمل</div>
+      <h2 class="rv" data-en="What gets done in one day, from seven in the morning to eleven at night.">
+        ما يُنجَز في يوم واحد، من السابعة صباحاً إلى الحادية عشرة ليلاً.
+      </h2>
+      <p
+        class="lead rv"
+        data-en="An illustrative log of one day in a trading company. The agents work before the team arrives and after it leaves, and whatever needs a decision waits for the person who owns it."
+      >
+        سجل توضيحي ليوم واحد في منشأة تجارية. يعمل الوكلاء قبل حضور الفريق وبعد انصرافه، وما يحتاج قراراً ينتظر صاحبه.
+      </p>
+      <div class="rv">
+        <div class="dbar" id="dayBar"></div>
+        <table class="dayt">
+          <thead>
+            <tr>
+              <th data-en="Time">الوقت</th>
+              <th data-en="Agent">الوكيل</th>
+              <th data-en="Action">الإجراء</th>
+              <th data-en="Status">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="dayRows"></tbody>
+        </table>
+        <div class="demo-tag" style="margin-top: 14px" data-en="ILLUSTRATIVE DATA">بيانات توضيحية</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap dm">
+      <div class="rv">
+        <div class="ey" data-en="Operating the ERP by message">تشغيل النظام بالرسائل</div>
+        <h2 data-en="The team writes a message; the entry is recorded in Odoo.">الفريق يكتب رسالة، والقيد يُسجَّل في Odoo.</h2>
+        <p
+          class="lead"
+          data-en="The accountant sends an ordinary message. The agent prepares the entry, waits for the reviewer, then posts it and answers questions from the books."
+        >
+          يرسل المحاسب رسالة عادية. يُعدّ الوكيل القيد، وينتظر المراجع، ثم يرحّله ويجيب عن الاستفسارات من واقع الدفاتر.
+        </p>
+        <ul class="pts">
+          <li data-en="Sales invoices, receipt vouchers and returns">فواتير المبيعات وسندات القبض والمرتجعات</li>
+          <li data-en="Human approval before any posting">اعتماد بشري قبل أي ترحيل</li>
+          <li data-en="Text and voice requests">طلبات نصية وصوتية</li>
+          <li data-en="Permissions by role: representative, warehouse, supervisor">صلاحيات بحسب الدور: مندوب، مستودع، مشرف</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <div class="chat">
+          <div class="hd">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 86.60 100.00">
+              <g transform="translate(43.300 50.000) scale(1.00000)">
+                <path d="M0.00 -50.00 L-40.00 -26.91 L0.00 -3.81 L40.00 -26.91 Z " fill="#2F6FDE" fill-rule="evenodd" />
+                <path d="M43.30 -21.19 L6.60 0.00 L43.30 21.19 Z " fill="#E3A72F" fill-rule="evenodd" />
+                <path d="M0.00 50.00 L40.00 26.91 L0.00 3.81 L-40.00 26.91 Z " fill="#FFFFFF" fill-rule="evenodd" />
+                <path d="M-43.30 21.19 L-6.60 0.00 L-43.30 -21.19 Z " fill="#FFFFFF" fill-rule="evenodd" />
+              </g>
+            </svg>
+            <div><b data-en="ICX accounting agent">وكيل المحاسبة — ICX</b><span data-en="connected to Odoo · demo data">متصل بـ Odoo · بيانات توضيحية</span></div>
+          </div>
+          <div class="msgs" id="msgs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="ey rv" data-en="Document capture">التقاط المستندات</div>
+      <h2 class="rv" data-en="From a photographed receipt to an approved voucher.">من إيصال مصوَّر إلى سند معتمد.</h2>
+      <p
+        class="lead rv"
+        data-en="The representative photographs the document and sends it by WhatsApp. The system reads it, prepares a draft in the ERP and holds it for a human reviewer."
+      >
+        يصوّر المندوب المستند ويرسله عبر واتساب. يقرؤه النظام، ويُعدّ مسودة في النظام المؤسسي، ويُبقيها بانتظار مراجع بشري.
+      </p>
+      <div class="capf rv" id="capf">
+        <div class="cp">
+          <small>01</small>
+          <h3 data-en="Document received">استلام المستند</h3>
+          <div class="paper"><u></u><u style="width: 70%"></u><b>5,000.00</b><u></u><u style="width: 55%"></u></div>
+          <div class="demo-tag" style="text-align: center; margin-top: 18px" data-en="ILLUSTRATIVE DATA">بيانات توضيحية</div>
+        </div>
+        <div class="cp">
+          <small>02</small>
+          <h3 data-en="Data extracted">استخراج البيانات</h3>
+          <div class="fl" id="capFields">
+            <div><span data-en="Customer">العميل</span><b data-en="Al-Nukhba Est.">مؤسسة النخبة</b></div>
+            <div><span data-en="Amount">المبلغ</span><b dir="ltr">SAR 5,000.00</b></div>
+            <div><span data-en="Method">طريقة الدفع</span><b data-en="Bank transfer">تحويل بنكي</b></div>
+            <div><span data-en="Journal">اليومية</span><b data-en="Bank account">حساب البنك</b></div>
+          </div>
+        </div>
+        <div class="cp">
+          <small>03</small>
+          <h3 data-en="Draft and approval">المسودة والاعتماد</h3>
+          <b class="kf" style="font-size: 18px; display: block; margin-bottom: 12px" data-en="Receipt voucher">سند قبض</b><span class="chip" id="capChip"></span>
+          <div class="vr" id="capRef"></div>
+          <p style="font-size: 14.5px; color: var(--muted); margin-top: 14px" id="capNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="ey rv" data-en="Tasks and reminders">المهام والتذكيرات</div>
+      <h2 class="rv" data-en="Every task has an owner, and every date has a follow-up.">لكل مهمة مسؤول، ولكل موعد متابعة.</h2>
+      <p
+        class="lead rv"
+        data-en="The agent turns messages and meeting minutes into tasks and follows each one until it is closed: it reminds the owner, escalates what is late, and writes to external parties when the work depends on them."
+      >
+        يحوّل الوكيل الرسائل ومحاضر الاجتماعات إلى مهام، ويتابع كل مهمة حتى تُغلق: يذكّر صاحبها، ويصعّد المتأخر منها، ويخاطب الأطراف الخارجية حين يتوقف العمل عليها.
+      </p>
+      <div class="lad rv">
+        <div><small>01</small><b data-en="Task recorded">تسجيل المهمة</b><span data-en="With an owner, a date and its source">بمسؤول وموعد ومصدر</span></div>
+        <div><small>02</small><b data-en="Reminder before the date">تذكير قبل الموعد</b><span data-en="Sent to the owner of the task">إلى صاحب المهمة</span></div>
+        <div>
+          <small>03</small><b data-en="Reminder on the date">تذكير عند الموعد</b><span data-en="With a request to update its status">مع طلب تحديث الحالة</span>
+        </div>
+        <div><small>04</small><b data-en="Escalation">التصعيد</b><span data-en="To the line manager when the task is late">إلى المدير المباشر عند التأخر</span></div>
+        <div>
+          <small>05</small><b data-en="Weekly report">التقرير الأسبوعي</b><span data-en="What was done, what is late, and why">ما أُنجز، وما تأخر، وسبب تأخره</span>
+        </div>
+      </div>
+      <div class="cols c2">
+        <div class="col rv">
+          <h3 data-en="Internal reminders">التذكيرات الداخلية</h3>
+          <p data-en="To employees and managers.">إلى الموظفين والمديرين.</p>
+          <ul>
+            <li><b data-en="Tasks of the day">مهام اليوم</b><span data-en="To each employee at the start of the working day">لكل موظف عند بداية الدوام</span></li>
+            <li>
+              <b data-en="Pending approvals">الاعتمادات المعلّقة</b><span data-en="To the approver, until a decision is made">لصاحب الصلاحية حتى يبتّ فيها</span>
+            </li>
+            <li>
+              <b data-en="Meetings">الاجتماعات</b
+              ><span data-en="The time before the meeting; the minutes and tasks after it">الموعد قبل انعقاده، والمحضر والمهام بعده</span>
+            </li>
+            <li>
+              <b data-en="Documents">الوثائق</b
+              ><span data-en="Residence permits, contracts and licences before they expire">الإقامات والعقود والتراخيص قبل انتهائها</span>
+            </li>
+            <li><b data-en="Month-end close">الإقفال الشهري</b><span data-en="Its steps and dates, to the finance team">خطواته ومواعيدها لفريق المالية</span></li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="External reminders">التذكيرات الخارجية</h3>
+          <p data-en="To customers, suppliers and contractors.">إلى العملاء والمورّدين والمقاولين.</p>
+          <ul>
+            <li><b data-en="Invoices due">الفواتير المستحقة</b><span data-en="To the customer before the due date and after it">للعميل قبل الاستحقاق وبعده</span></li>
+            <li><b data-en="Quotations">عروض الأسعار</b><span data-en="Follow-up on a quotation that has had no reply">متابعة العرض الذي لم يُرَدّ عليه</span></li>
+            <li><b data-en="Delivery dates">مواعيد التوريد والتسليم</b><span data-en="To the supplier and to the customer">للمورّد وللعميل</span></li>
+            <li><b data-en="Missing documents">المستندات الناقصة</b><span data-en="Requested from the party that owes them">تُطلب ممن عليه تقديمها</span></li>
+            <li><b data-en="Renewals">تجديد العقود والاشتراكات</b><span data-en="Ahead of the expiry date">قبل تاريخ الانتهاء</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap dm flip">
+      <div class="rv">
+        <div class="office" id="office"></div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <div class="rv">
+        <div class="ey" data-en="Virtual office">المكتب الافتراضي</div>
+        <h2 data-en="The virtual office: departments where the agents work together.">المكتب الافتراضي: إدارات يعمل فيها الوكلاء معاً.</h2>
+        <p
+          class="lead"
+          data-en="Each desk is an agent with a defined function. Work passes between them, and only what requires a decision is escalated to management."
+        >
+          كل مكتب وكيل بوظيفة محددة. ينتقل العمل بينهم، ولا يُرفع إلى الإدارة إلا ما يتطلب قراراً.
+        </p>
+        <ul class="pts">
+          <li data-en="Deployed one department at a time">يُطبَّق قسماً بعد قسم</li>
+          <li data-en="Runs on your ERP, under your approval rules">يعمل على نظامكم المؤسسي ووفق قواعد الاعتماد لديكم</li>
+          <li data-en="Every action recorded and reviewable">كل إجراء مسجَّل وقابل للمراجعة</li>
+        </ul>
+        <a class="btn navy" href="#book" style="margin-top: 26px" data-en="Request a demonstration">اطلب عرضاً</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="ey rv" data-en="Effect on daily work">الأثر على العمل اليومي</div>
+      <h2 class="rv" data-en="What changes in daily work.">ما الذي يتغيّر في العمل اليومي.</h2>
+      <table class="ba rv">
+        <thead>
+          <tr>
+            <th></th>
+            <th data-en="Current practice">الممارسة الحالية</th>
+            <th data-en="With the agents">مع الوكلاء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-en="Item profitability">ربحية الأصناف</td>
+            <td data-en="Compiled in spreadsheets at month end">تُجمَع في جداول عند نهاية الشهر</td>
+            <td data-en="Available on request for any period, with comparison">متاحة عند الطلب لأي فترة، مع المقارنة</td>
+          </tr>
+          <tr>
+            <td data-en="Receipt vouchers">سندات القبض</td>
+            <td data-en="Paper receipts entered days later">إيصالات ورقية تُدخَل بعد أيام</td>
+            <td data-en="A photo becomes a draft; the reviewer approves">الصورة تتحول إلى مسودة، والمراجع يعتمد</td>
+          </tr>
+          <tr>
+            <td data-en="Collections">التحصيل</td>
+            <td data-en="Depends on the representative's follow-up">يعتمد على متابعة المندوب</td>
+            <td data-en="Scheduled reminders to the customer and the representative">تذكيرات مجدولة للعميل وللمندوب</td>
+          </tr>
+          <tr>
+            <td data-en="Customer statements">كشوف حساب العملاء</td>
+            <td data-en="Requested from accounting and sent manually">تُطلب من المحاسبة وتُرسل يدوياً</td>
+            <td data-en="Sent to the customer on request">تُرسل للعميل عند طلبه</td>
+          </tr>
+          <tr>
+            <td data-en="Entry review">مراجعة القيود</td>
+            <td data-en="Sampled at month end">بالعيّنة عند نهاية الشهر</td>
+            <td data-en="Every entry checked as posted, with exceptions flagged">يُفحص كل قيد عند تسجيله، ويُنبَّه إلى الاستثناءات</td>
+          </tr>
+          <tr>
+            <td data-en="Project follow-up">متابعة المشاريع</td>
+            <td data-en="Scattered across chat groups">موزعة بين مجموعات المحادثة</td>
+            <td data-en="Each request becomes a task with an owner and a date">كل طلب يصبح مهمة لها مسؤول وموعد</td>
+          </tr>
+          <tr>
+            <td data-en="Customer enquiries">استفسارات العملاء</td>
+            <td data-en="Wait for the right employee, within working hours">تنتظر الموظف المختص، وفي ساعات الدوام</td>
+            <td data-en="Answered from system data at any hour">يُجاب عنها من بيانات النظام في أي ساعة</td>
+          </tr>
+          <tr>
+            <td data-en="Quotations">عروض الأسعار</td>
+            <td data-en="Followed up when the representative remembers">تُتابَع إذا تذكّرها المندوب</td>
+            <td data-en="Each open quotation carries a reminder until it closes">لكل عرض مفتوح تذكير حتى يُغلق</td>
+          </tr>
+          <tr>
+            <td data-en="Campaigns">الحملات التسويقية</td>
+            <td data-en="Lists compiled by hand">قوائم تُجمَع يدوياً</td>
+            <td data-en="Segments drawn from purchase history; the campaign waits for approval">شرائح من سجل الشراء، وحملة تنتظر الاعتماد</td>
+          </tr>
+          <tr>
+            <td data-en="Tasks and decisions">المهام والقرارات</td>
+            <td data-en="Remembered by whoever attended the meeting">يتذكّرها من حضر الاجتماع</td>
+            <td data-en="Recorded with an owner and a date, reminded and escalated">تُسجَّل بمسؤول وموعد، ويُذكَّر بها وتُصعَّد</td>
+          </tr>
+        </tbody>
+      </table>
+      <p
+        class="rv"
+        style="margin-top: 22px; color: var(--muted); font-size: 15.5px"
+        data-en="The channel is WhatsApp or whichever application the team already uses. No new screens to learn."
+      >
+        القناة هي واتساب أو أي تطبيق يستخدمه الفريق حالياً، دون شاشات جديدة يتعلمها.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="ey rv" data-en="Company information centre">مركز معلومات المنشأة</div>
+      <h2 class="rv" data-en="Beyond the daily work, the agents keep three registers for management.">إلى جانب العمل اليومي، يحفظ الوكلاء ثلاثة سجلات للإدارة.</h2>
+      <p
+        class="lead rv"
+        data-en="Whatever the agents notice while they work is entered in three registers, built on your own data and rules, which management can open at any time."
+      >
+        ما يلاحظه الوكلاء أثناء عملهم يُدرَج في ثلاثة سجلات مبنية على بيانات المنشأة وقواعدها، تفتحها الإدارة في أي وقت.
+      </p>
+      <div class="cols c3">
+        <div class="col rv">
+          <h3 data-en="Compliance register">سجل الامتثال</h3>
+          <p data-en="Regulatory obligations and their dates.">الالتزامات التنظيمية ومواعيدها.</p>
+          <ul>
+            <li data-en="ZATCA e-invoicing and VAT return deadlines">مواعيد الفوترة الإلكترونية وإقرارات ضريبة القيمة المضافة</li>
+            <li data-en="Wage-protection files and payroll alignment">ملفات حماية الأجور ومطابقة الرواتب</li>
+            <li data-en="Licence, registration and contract renewals">تجديد التراخيص والسجلات والعقود</li>
+            <li data-en="Evidence kept for each obligation">حفظ المستند المؤيِّد لكل التزام</li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="Control register">سجل الرقابة</h3>
+          <p data-en="Exceptions to the rules the company has set.">الاستثناءات على القواعد التي وضعتها المنشأة.</p>
+          <ul>
+            <li data-en="Approvals outside the authority matrix">اعتمادات خارج مصفوفة الصلاحيات</li>
+            <li data-en="Entries changed after approval">قيود عُدّلت بعد اعتمادها</li>
+            <li data-en="Data export and access attempts">محاولات التصدير والوصول إلى البيانات</li>
+            <li data-en="Unusual entries flagged for the reviewer">قيود غير اعتيادية تُحال إلى المراجع</li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="Risk register">سجل المخاطر</h3>
+          <p data-en="Exposures that need a decision before they become losses.">انكشافات تحتاج قراراً قبل أن تتحول إلى خسائر.</p>
+          <ul>
+            <li data-en="Customers above their credit limits">عملاء تجاوزوا حدودهم الائتمانية</li>
+            <li data-en="Stock that will run out before resupply">أصناف ستنفد قبل وصول التوريد</li>
+            <li data-en="Dependence on a single supplier or customer">الاعتماد على مورّد أو عميل واحد</li>
+            <li data-en="Projects behind schedule or over budget">مشاريع متأخرة أو متجاوزة لميزانيتها</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec grd">
+    <div class="wrap">
+      <div class="ey rv" data-en="Operating controls">ضوابط التشغيل</div>
+      <h2 class="rv" data-en="The agents work under the same governance as the staff.">يعمل الوكلاء تحت الحوكمة نفسها التي يعمل تحتها الموظفون.</h2>
+      <div class="cl">
+        <div class="rv">
+          <p>
+            <b data-en="Permissions by role">صلاحيات بحسب الوظيفة</b
+            ><span data-en="Each agent has its own account in the system, with the permissions of its role and no more."
+              >لكل وكيل حساب مستقل في النظام، بصلاحيات وظيفته دون زيادة.</span
+            >
+          </p>
+        </div>
+        <div class="rv">
+          <p>
+            <b data-en="Approval rests with a person">الاعتماد للإنسان</b
+            ><span data-en="No financial transaction is posted, no purchase order approved and no campaign sent before the person with authority agrees."
+              >لا تُرحَّل معاملة مالية، ولا يُعتمد أمر شراء، ولا تُرسل حملة، قبل موافقة صاحب الصلاحية.</span
+            >
+          </p>
+        </div>
+        <div class="rv">
+          <p>
+            <b data-en="A record of every action">سجل لكل إجراء</b
+            ><span data-en="What the agent did, when, and on what basis is recorded and remains open to review."
+              >يُسجَّل ما فعله الوكيل ومتى وعلى أي أساس، ويبقى قابلاً للمراجعة.</span
+            >
+          </p>
+        </div>
+        <div class="rv">
+          <p>
+            <b data-en="Referral to staff">الإحالة إلى موظف</b
+            ><span data-en="The agent refers whatever falls outside its policy, and a customer may ask for a member of staff at any time."
+              >يحيل الوكيل ما يخرج عن سياسته، وللعميل أن يطلب موظفاً في أي وقت.</span
+            >
+          </p>
+        </div>
+        <div class="rv">
+          <p>
+            <b data-en="WhatsApp Business rules">قواعد واتساب للأعمال</b
+            ><span
+              data-en="Once twenty-four hours have passed since the customer last wrote, the company may open the conversation only with templates approved by the platform."
+              >بعد مرور أربع وعشرين ساعة على آخر رسالة من العميل، لا تبدأ المنشأة المحادثة إلا بقوالب تعتمدها المنصة.</span
+            >
+          </p>
+        </div>
+        <div class="rv">
+          <p>
+            <b data-en="Personal data protection">حماية البيانات الشخصية</b
+            ><span
+              data-en="Marketing material goes only to those who have agreed to receive it, with a way to withdraw, in line with the Personal Data Protection Law."
+              >لا تُرسل المواد التسويقية إلا لمن وافق على استلامها، مع إتاحة الإلغاء، التزاماً بنظام حماية البيانات الشخصية.</span
+            >
+          </p>
+        </div>
+      </div>
+      <p class="src rv" data-en="References: WhatsApp Business Messaging Policy; Implementing Regulation of the Personal Data Protection Law (SDAIA).">
+        المراجع: سياسة واتساب لمراسلات الأعمال؛ اللائحة التنفيذية لنظام حماية البيانات الشخصية (سدايا).
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap retw">
+      <div class="rv">
+        <div class="ey" data-en="Monthly engagement">التعاقد الشهري</div>
+        <h2 data-en="A monthly engagement that covers operation, development and follow-up.">تعاقد شهري يغطي التشغيل والتطوير والمتابعة.</h2>
+        <p class="lead" data-en="The scope is set after the diagnostic session, according to the departments covered, the number of agents and the volume of work.">
+          يُحدَّد النطاق بعد جلسة التشخيص، بحسب الإدارات المشمولة وعدد الوكلاء وحجم العمل.
+        </p>
+        <a class="btn navy" href="#book" style="margin-top: 26px" data-en="Book a diagnostic session">احجز جلسة تشخيص</a>
+      </div>
+      <div class="ret rv">
+        <div>
+          <b data-en="Operating the agents">تشغيل الوكلاء</b
+          ><span data-en="Daily supervision of their work, and correction of whatever stalls.">إشراف يومي على عملهم، ومعالجة ما يتعثر.</span>
+        </div>
+        <div>
+          <b data-en="Developing their duties">تطوير المهام</b
+          ><span data-en="Rules are adjusted and duties added as the business changes.">تعديل القواعد وإضافة المهام كلما تغيّر العمل.</span>
+        </div>
+        <div>
+          <b data-en="Managing the system">إدارة النظام</b
+          ><span data-en="Management and development of Odoo or the existing enterprise system, and maintenance of its integrations."
+            >إدارة Odoo أو النظام المؤسسي القائم وتطويره، وصيانة تكاملاته.</span
+          >
+        </div>
+        <div>
+          <b data-en="Monthly report">التقرير الشهري</b
+          ><span data-en="What was carried out, what was referred to a person, and what could not be done and why."
+            >ما نُفِّذ، وما أُحيل إلى الإنسان، وما تعذّر ولماذا.</span
+          >
+        </div>
+        <div>
+          <b data-en="Extension">التوسعة</b
+          ><span data-en="A new department is added once its data and procedures are ready.">إضافة إدارة جديدة عند جاهزية بياناتها وإجراءاتها.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap" style="max-width: 900px">
+      <div class="ey rv" data-en="Video tour">جولة بالفيديو</div>
+      <h2 class="rv" data-en="A recorded walk-through">جولة مسجّلة داخل المكتب الافتراضي</h2>
+      <div class="vid rv" style="margin-top: 28px">
+        <i></i><b class="kf" style="font-size: 20px; color: var(--navy)" data-en="Video slot">مكان الفيديو</b
+        ><span data-en="The real screen recording of the virtual office goes here.">هنا يوضع تسجيل الشاشة الحقيقي للمكتب الافتراضي.</span>
+      </div>
+    </div>
+  </section>
+</main>

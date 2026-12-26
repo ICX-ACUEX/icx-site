@@ -1,64 +1,21 @@
 ---
-// Every page in both languages: Arabic at "/", English under "/en" (sitemap, 24 December 2026).
+// Every page in both languages: Arabic at "/", English under "/en" (sitemap, 26 December 2026).
 import Base from '../layouts/Base.astro';
-import Home from '../views/Home.astro';
-import Service from '../views/Service.astro';
-import About from '../views/About.astro';
-import How from '../views/How.astro';
-import Insights from '../views/Insights.astro';
-import Article from '../views/Article.astro';
-import Contact from '../views/Contact.astro';
-import Book from '../views/Book.astro';
-import Legal from '../views/Legal.astro';
-import { config } from '../config';
-import { LANGS, P, PILLARS, PRODUCTS, ROUTES, U, articles, pathFor, useLang, type Lang, type RouteKey, type ServiceKey } from '../lib/i18n';
+import { LANGS, PAGE_KEYS, buildPage, pathFor, type Lang, type PageKey } from '../lib/site';
 
 export function getStaticPaths() {
-  const out: { params: { slug: string | undefined }; props: { lang: Lang; key: RouteKey; path: string; article?: string } }[] = [];
-  for (const lang of LANGS) {
-    const add = (key: RouteKey, article?: string) => {
-      const path = pathFor(lang, key, article ?? '');
-      out.push({ params: { slug: path === '/' ? undefined : path.slice(1) }, props: { lang, key, path, article } });
-    };
-    for (const key of Object.keys(ROUTES) as RouteKey[]) {
-      if (key === 'insights' && !config.showInsights) continue;
-      add(key);
-    }
-    for (const a of articles()) add('insights', a.slug);
-  }
-  return out;
+  return LANGS.flatMap((lang) =>
+    PAGE_KEYS.map((key) => {
+      const path = pathFor(lang, key);
+      return { params: { slug: path === '/' ? undefined : path.slice(1) }, props: { lang, key } };
+    }),
+  );
 }
 
-const { lang, key, path, article } = Astro.props;
-const { t } = useLang(lang);
-const site = t(U.siteName);
-const services = [...PILLARS, ...PRODUCTS] as readonly string[];
-const plain = (s: string) => s.replace(/[.。]$/, '');
-
-let title = '';
-let description = '';
-if (key === 'home') {
-  title = `${site} | ${plain(t(P.home.subtitle))}`;
-  description = t(P.home.heroText);
-} else if (article) {
-  const a = P.insights.articles.find((x) => x.slug === article)!;
-  title = `${t(a.title)} | ${site}`;
-  description = t(a.summary);
-} else {
-  const page = P[key as keyof typeof P] as { title: { ar: string; en: string }; subtitle?: { ar: string; en: string }; intro?: { ar: string; en: string } };
-  title = `${t(page.title)} | ${site}`;
-  description = services.includes(key) ? t(page.intro) : t(page.subtitle ?? page.intro);
+interface Props {
+  lang: Lang;
+  key: PageKey;
 }
-const current = article ? 'insights' : key;
+const { lang, key } = Astro.props;
 ---
-<Base lang={lang} title={title} description={description} path={path} current={current}>
-  {key === 'home' && <Home lang={lang} />}
-  {services.includes(key) && <Service lang={lang} k={key as ServiceKey} />}
-  {key === 'about' && <About lang={lang} />}
-  {key === 'how' && <How lang={lang} />}
-  {key === 'insights' && !article && <Insights lang={lang} />}
-  {article && <Article lang={lang} slug={article} />}
-  {key === 'contact' && <Contact lang={lang} />}
-  {key === 'book' && <Book lang={lang} />}
-  {(key === 'privacy' || key === 'terms') && <Legal lang={lang} k={key} />}
-</Base>
+<Base page={buildPage(lang, key)} />

@@ -1,0 +1,77 @@
+<main class="page on" id="p-book">
+  <section class="ph">
+    <canvas class="bg"></canvas>
+    <div class="wrap">
+      <div class="ey" style="color: var(--yellow)" data-en="Diagnostic session">جلسة التشخيص</div>
+      <h1 data-en="A structured first meeting, with a written summary of priorities.">لقاء أول منظَّم، ينتهي بملخص مكتوب للأولويات.</h1>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap bk">
+      <div class="rv">
+        <h2 style="font-size: 32px" data-en="What the session covers">ما تغطيه الجلسة</h2>
+        <ul class="pts wh">
+          <li data-en="Where data, time and cash are being lost in current operations">مواضع فقد البيانات والوقت والسيولة في التشغيل الحالي</li>
+          <li data-en="Who can view, change and export what in your systems">من يستطيع أن يرى ويعدّل ويصدّر، وماذا، في أنظمتكم</li>
+          <li data-en="The first three priorities, in order">الأولويات الثلاث الأولى بالترتيب</li>
+          <li data-en="A written summary that remains with you">ملخص مكتوب يبقى لديكم</li>
+        </ul>
+        <div class="who">
+          <b data-en="With Dr. Mohamed Elhefny">مع د. محمد الحفني</b
+          ><span data-en="The first meeting is held with him directly. The session is complimentary.">اللقاء الأول يُعقد معه مباشرة. والجلسة دون مقابل.</span>
+        </div>
+        <p style="margin-top: 24px; color: var(--muted); font-size: 15.5px">
+          <span data-en="Or write to us:">أو راسلونا:</span> <b dir="ltr">{{email}}</b> · <b dir="ltr" id="telTxt">{{phone}}</b>
+        </p>
+      </div>
+      <form class="form rv" id="bookForm" novalidate>
+        <div class="fg">
+          <div class="f"><label for="fName" data-en="Your name">الاسم</label><input id="fName" name="name" required autocomplete="name" /></div>
+          <div class="f"><label for="fCo" data-en="Company">الشركة</label><input id="fCo" name="company" required autocomplete="organization" /></div>
+          <div class="f">
+            <label for="fTel" data-en="Mobile">الجوال</label><input id="fTel" name="mobile" required inputmode="tel" dir="ltr" placeholder="05XXXXXXXX" />
+          </div>
+          <div class="f">
+            <label for="fSec" data-en="Sector">القطاع</label
+            ><select id="fSec" name="sector">
+              <option data-en="Trading & distribution">تجارة وتوزيع</option>
+              <option data-en="Contracting">مقاولات</option>
+              <option data-en="Manufacturing">صناعة</option>
+              <option data-en="Services">خدمات</option>
+              <option data-en="Other">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="f">
+          <label for="fInt" data-en="Subject">الموضوع</label
+          ><select id="fInt" name="interest">
+            <option data-en="Diagnostic session">جلسة تشخيص</option>
+            <option data-en="Odoo access and data-exposure review">مراجعة صلاحيات Odoo وانكشاف البيانات</option>
+            <option data-en="Odoo implementation or managed services">تطبيق Odoo أو إدارته المستمرة</option>
+            <option data-en="Systems integration (Odoo, SAP, external systems)">تكامل الأنظمة (Odoo، SAP، أنظمة خارجية)</option>
+            <option data-en="ZATCA e-invoicing integration">الربط مع منصة «فاتورة»</option>
+            <option data-en="Governance and authority matrix">الحوكمة ومصفوفة الصلاحيات</option>
+            <option data-en="AI agents and the virtual office">وكلاء الذكاء الاصطناعي والمكتب الافتراضي</option>
+            <option data-en="Monthly engagement: system management and agents">تعاقد شهري لإدارة النظام والوكلاء</option>
+            <option data-en="A project">مشروع</option>
+          </select>
+        </div>
+        <div class="f"><label for="fNote" data-en="Notes (optional)">ملاحظات (اختياري)</label><textarea id="fNote" name="note" rows="3"></textarea></div>
+        <button class="btn navy" type="submit" style="width: 100%; justify-content: center" data-en="Prepare the request">إعداد الطلب</button>
+        <div class="res" id="res">
+          <b class="kf" data-en="The request is ready to send">الطلب جاهز للإرسال</b>
+          <pre id="resMsg"></pre>
+          <div class="a">
+            <a class="btn" id="waLink" target="_blank" rel="noopener" data-en="Send by WhatsApp">إرسال عبر واتساب</a
+            ><button class="btn ghost" type="button" id="copyBtn" style="color: var(--navy); box-shadow: inset 0 0 0 2px var(--line)" data-en="Copy the text">
+              نسخ النص
+            </button>
+          </div>
+          <small data-en="Nothing has been sent yet. The button opens WhatsApp with the text filled in; sending is completed there."
+            >لم يُرسَل شيء بعد. الزر يفتح واتساب والنص مكتوب، ويكتمل الإرسال هناك.</small
+          >
+        </div>
+      </form>
+    </div>
+  </section>
+</main>

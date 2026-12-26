@@ -1,58 +1,81 @@
 ---
-import '@fontsource-variable/alexandria/wght.css';
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '../styles/site.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import ActionBar from '../components/ActionBar.astro';
+// One page of the site: Satria's head, menu and footer around the page's own content.
+// Styles and scripts are Satria's files in public/assets, loaded in the same order as in his index.html.
 import { config } from '../config';
-import { switchPath, useLang, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; title: string; description: string; path: string; current?: string; notFound?: boolean }
-const { lang, title, description, path, current = '', notFound = false } = Astro.props;
-const { dir } = useLang(lang);
+import { pathFor, type BuiltPage } from '../lib/site';
+
+interface Props {
+  page: BuiltPage;
+}
+const { page } = Astro.props;
+const { lang, key } = page;
 const site = Astro.site ?? new URL('https://icx-site-demo.vercel.app');
 const abs = (p: string) => new URL(p, site).href;
-const noindex = config.demo || notFound;
+/** JSON that is safe inside a script element. */
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+
+const settings = `const CONFIG = ${json({ whatsapp: config.whatsapp, phoneText: config.phoneText, email: config.email })}, PATHS = ${json({ book: pathFor(lang, 'book'), ai: pathFor(lang, 'ai') })};`;
+
+const structured = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'ICX — Ibtikarya Consulting Xcellence',
+  alternateName: 'ابتكارية للتميز الاستشاري',
+  url: abs('/'),
+  logo: abs('/assets/img/icon-512.png'),
+  image: abs('/assets/img/og-image.png'),
+  email: config.email,
+  telephone: '+' + config.whatsapp,
+  description:
+    'ICX, Ibtikarya Consulting Xcellence: management, financial and governance consulting, Odoo implementation and managed services, systems integration, and AI agents working inside company departments. Riyadh, Saudi Arabia.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Riyadh', addressCountry: 'SA' },
+  areaServed: 'SA',
+  knowsLanguage: ['ar', 'en'],
+};
 ---
 <!doctype html>
-<html lang={lang} dir={dir}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {!notFound && (
-      <Fragment>
-        <link rel="canonical" href={abs(path)} />
-        <link rel="alternate" hreflang="ar" href={abs(switchPath(path, 'ar'))} />
-        <link rel="alternate" hreflang="en" href={abs(switchPath(path, 'en'))} />
-        <link rel="alternate" hreflang="x-default" href={abs(switchPath(path, 'ar'))} />
-      </Fragment>
-    )}
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {config.demo && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#15367C" />
+    <link rel="canonical" href={abs(page.path)} />
+    <link rel="alternate" hreflang="ar" href={abs(pathFor('ar', key))} />
+    <link rel="alternate" hreflang="en" href={abs(pathFor('en', key))} />
+    <link rel="alternate" hreflang="x-default" href={abs(pathFor('ar', key))} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ICX" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={abs(path)} />
-    <meta property="og:image" content={abs('/og.jpg')} />
+    <meta property="og:url" content={abs(page.path)} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:image" content={abs('/assets/img/og-image.png')} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#050D22" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/dark.css" />
+    <link rel="stylesheet" href="/assets/css/fx.css" />
+    <link rel="stylesheet" href="/assets/css/motion.css" />
+    {key === 'home' && <script is:inline type="application/ld+json" set:html={json(structured)} />}
   </head>
   <body>
-    <a class="skip" href="#main">{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
-    <Header lang={lang} path={path} current={current} />
-    <main id="main" tabindex="-1"><slot /></main>
-    <Footer lang={lang} />
-    {current !== 'book' && current !== 'contact' && !notFound && <ActionBar lang={lang} />}
-    <script>
-      import '../scripts/site.ts';
-    </script>
+    <Fragment set:html={page.nav} />
+    <Fragment set:html={page.main} />
+    <Fragment set:html={page.footer} />
+    {page.slides && <script is:inline type="application/json" id="fx-slides" set:html={json(page.slides)} />}
+    <script is:inline set:html={settings} />
+    <script is:inline src="/assets/js/site.js"></script>
+    <script is:inline src="/assets/js/fx.js"></script>
+    <script is:inline src="/assets/js/motion.js"></script>
+    <script is:inline src="/assets/js/sound.js"></script>
   </body>
 </html>

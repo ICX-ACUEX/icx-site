@@ -1,0 +1,258 @@
+<main class="page on" id="p-odoo">
+  <section class="ph">
+    <canvas class="bg"></canvas>
+    <div class="wrap">
+      <div class="ey" style="color: var(--yellow)" data-en="Odoo partner">شريك Odoo</div>
+      <h1 data-en="Odoo is an operating platform, not an accounting package. Its value depends on <em>how it is governed</em>.">
+        Odoo منصة تشغيل متكاملة، لا برنامج محاسبة. وقيمتها تتوقف على <em>طريقة ضبطها</em>.
+      </h1>
+      <p data-en="We implement, develop and manage Odoo, and we begin every engagement with a review of who can see, change and export what.">
+        نطبّق Odoo ونطوّره وندير تشغيله، ونبدأ كل تكليف بمراجعة: من يستطيع أن يرى، ويعدّل، ويصدّر، وماذا.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="ey rv" data-en="Access and data-exposure review">مراجعة الصلاحيات وانكشاف البيانات</div>
+      <h2 class="rv" data-en="Ten findings we look for in every Odoo system.">عشر ملاحظات نبحث عنها في كل نظام Odoo.</h2>
+      <p
+        class="lead rv"
+        data-en="Odoo's access model is additive: a user holds the sum of all his groups, and where no record rule applies, access is granted. Small configuration choices therefore have wide effects."
+      >
+        نموذج الصلاحيات في Odoo تراكمي: المستخدم يحمل مجموع صلاحيات مجموعاته كلها، وحيث لا تنطبق قاعدة سجلات يُمنح الوصول. لذلك تترك قرارات الإعداد الصغيرة آثاراً
+        واسعة.
+      </p>
+      <table class="reg rv">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th data-en="Finding">الملاحظة</th>
+            <th data-en="Impact">الأثر</th>
+            <th data-en="Treatment">المعالجة</th>
+            <th data-en="Risk">الخطورة</th>
+          </tr>
+        </thead>
+        <tbody id="regFull">
+          <tr>
+            <td>01</td>
+            <td>
+              <b data-en="Unrestricted export">التصدير غير المقيَّد</b
+              ><span data-en="Any user in the export group can take a full list view out to Excel."
+                >كل مستخدم ضمن مجموعة التصدير يستطيع إخراج أي قائمة كاملة إلى Excel.</span
+              >
+            </td>
+            <td data-en="Customer lists, price lists and supplier terms leave the company unnoticed.">
+              خروج قوائم العملاء والأسعار وشروط المورّدين دون علم الإدارة.
+            </td>
+            <td data-en="Limit the export group to named roles and log every export.">حصر مجموعة التصدير في أدوار محددة، وتسجيل كل عملية تصدير.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>
+              <b data-en="Sales users on «All documents»">مستخدمو المبيعات على «كل المستندات»</b
+              ><span data-en="Representatives are given access to all documents instead of their own.">يُمنح المندوب صلاحية كل المستندات بدلاً من مستنداته فقط.</span>
+            </td>
+            <td data-en="Each representative sees colleagues' customers, quotations and pricing.">المندوب يطّلع على عملاء زملائه وعروضهم وأسعارهم.</td>
+            <td data-en="Record rules by salesperson and team.">قواعد سجلات بحسب المندوب والفريق.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>
+              <b data-en="Cost and margin on sales screens">التكلفة والهامش في شاشات المبيعات</b
+              ><span data-en="Product cost and order margins are visible to users who only need the selling price."
+                >تكلفة الصنف وهوامش أوامر البيع ظاهرة لمن يحتاج سعر البيع فقط.</span
+              >
+            </td>
+            <td data-en="Margins reach customers and competitors through staff.">وصول الهوامش إلى العملاء والمنافسين عبر الموظفين.</td>
+            <td data-en="Field-level visibility by group.">إظهار الحقول بحسب المجموعة.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td>
+              <b data-en="Followers in the chatter">المتابعون في سجل المراسلات</b
+              ><span data-en="«Send message» emails every follower of the record, including the customer; «Log note» does not."
+                >«إرسال رسالة» يراسل كل متابعي السجل ومنهم العميل، بخلاف «تسجيل ملاحظة».</span
+              >
+            </td>
+            <td data-en="Internal discussion about pricing or disputes lands in the customer's inbox.">نقاش داخلي حول التسعير أو الخلافات يصل إلى بريد العميل.</td>
+            <td data-en="Default follower settings, a warning on send, and user training.">ضبط المتابعين الافتراضيين، وتنبيه عند الإرسال، وتدريب المستخدمين.</td>
+            <td><span class="sev m" data-en="Medium">متوسطة</span></td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td>
+              <b data-en="Portal accounts and shared links">حسابات البوابة والروابط المشتركة</b
+              ><span data-en="Portal users and document links are created freely and rarely reviewed."
+                >حسابات البوابة وروابط المستندات تُنشأ بحرية وقلّما تُراجَع.</span
+              >
+            </td>
+            <td data-en="Former contacts keep access to quotations, invoices and statements.">جهات اتصال سابقة تحتفظ بالوصول إلى العروض والفواتير والكشوف.</td>
+            <td data-en="Periodic review of portal users and link validity.">مراجعة دورية لمستخدمي البوابة وصلاحية الروابط.</td>
+            <td><span class="sev m" data-en="Medium">متوسطة</span></td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td>
+              <b data-en="A shared administrator account">حساب مدير مشترك</b
+              ><span data-en="Several people work under one administrator login, without two-factor authentication."
+                >عدة أشخاص يعملون بحساب مدير واحد، ودون تحقق بخطوتين.</span
+              >
+            </td>
+            <td data-en="No one can establish who changed or deleted a record.">يتعذّر تحديد من عدّل سجلاً أو حذفه.</td>
+            <td data-en="Named accounts, two-factor authentication and an audit trail.">حساب لكل شخص، وتحقق بخطوتين، وسجل تدقيق.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td>
+              <b data-en="Settings access for ordinary users">صلاحية الإعدادات لمستخدمين عاديين</b
+              ><span data-en="The administration group is granted to solve a one-off problem and never withdrawn."
+                >تُمنح مجموعة الإدارة لحل مشكلة عابرة ثم لا تُسحب.</span
+              >
+            </td>
+            <td data-en="Users can change the access rules that are meant to restrain them.">المستخدم يستطيع تعديل قواعد الصلاحيات التي يُفترض أن تقيّده.</td>
+            <td data-en="Segregation of administration from operations.">فصل الإدارة التقنية عن التشغيل.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td>
+              <b data-en="Integration users with full rights">مستخدمو التكامل بصلاحيات كاملة</b
+              ><span data-en="External systems connect through an administrator account and a key that never changes."
+                >الأنظمة الخارجية ترتبط بحساب مدير وبمفتاح لا يتغيّر.</span
+              >
+            </td>
+            <td data-en="A weakness in any connected system exposes the whole database.">ثغرة في أي نظام مرتبط تكشف قاعدة البيانات كلها.</td>
+            <td data-en="Dedicated integration users with minimum rights and rotated keys.">مستخدم تكامل مخصص بأقل صلاحيات، ومفاتيح تُجدَّد دورياً.</td>
+            <td><span class="sev h" data-en="High">عالية</span></td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td>
+              <b data-en="Multi-company visibility">الرؤية بين الشركات</b
+              ><span data-en="Users enabled on several companies without company-specific rules.">مستخدمون مفعَّلون على أكثر من شركة دون قواعد خاصة بكل شركة.</span>
+            </td>
+            <td data-en="Staff of one entity read the books of another.">موظفو كيان يطّلعون على دفاتر كيان آخر.</td>
+            <td data-en="Company record rules and allowed-company review.">قواعد سجلات للشركات ومراجعة الشركات المسموحة لكل مستخدم.</td>
+            <td><span class="sev m" data-en="Medium">متوسطة</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>
+              <b data-en="Accounts of former employees">حسابات الموظفين المغادرين</b
+              ><span data-en="Users remain active after their owners have left.">حسابات تبقى فعّالة بعد مغادرة أصحابها.</span>
+            </td>
+            <td data-en="Access continues from outside the company.">استمرار الوصول من خارج المنشأة.</td>
+            <td data-en="An off-boarding procedure that includes every system.">إجراء إنهاء خدمة يشمل كل الأنظمة.</td>
+            <td><span class="sev m" data-en="Medium">متوسطة</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notice rv">
+        <div>
+          <div class="k" data-en="INCLUDED IN THE DIAGNOSTIC SESSION">ضمن جلسة التشخيص</div>
+          <h3 data-en="Access and data-exposure review">مراجعة الصلاحيات وانكشاف البيانات</h3>
+          <p data-en="We go through these ten points on your own system with you and hand over a written list of what we found.">
+            نراجع هذه النقاط العشر على نظامكم بحضوركم، ونسلّم قائمة مكتوبة بما وجدناه.
+          </p>
+        </div>
+        <a class="btn navy" href="#book" data-en="Request the review">اطلب المراجعة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="ey rv" data-en="Environment">بيئة العمل</div>
+      <h2 class="rv" data-en="Odoo.sh: no change reaches production untested.">Odoo.sh: لا يصل تعديل إلى بيئة التشغيل دون اختبار.</h2>
+      <p class="lead rv" data-en="We develop on Odoo.sh, Odoo's own cloud platform, where every change passes through three stages.">
+        نطوّر على Odoo.sh، المنصة السحابية التابعة لـ Odoo، حيث يمر كل تعديل بثلاث مراحل.
+      </p>
+      <div class="stg rv">
+        <div class="s">
+          <b>DEVELOPMENT</b>
+          <h3 data-en="Development">التطوير</h3>
+          <p data-en="New features are written and tested on a separate database.">تُكتب الخصائص الجديدة وتُختبر على قاعدة بيانات مستقلة.</p>
+        </div>
+        <i></i>
+        <div class="s">
+          <b>STAGING</b>
+          <h3 data-en="Staging">الاختبار</h3>
+          <p data-en="Your team tries the change on a neutralised copy of production data.">يجرّب فريقكم التعديل على نسخة معزولة من بيانات التشغيل.</p>
+        </div>
+        <i></i>
+        <div class="s pr">
+          <b>PRODUCTION</b>
+          <h3 data-en="Production">التشغيل</h3>
+          <p data-en="Release follows approval. Backups are taken daily and a failed update is rolled back automatically.">
+            الإطلاق بعد الاعتماد. نسخ احتياطي يومي، وتراجع آلي عند فشل التحديث.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="ey rv" data-en="Development">التطوير</div>
+      <h2 class="rv" data-en="What we build on Odoo.">ما نبنيه على Odoo.</h2>
+      <div class="cols c4">
+        <div class="col rv">
+          <h3 data-en="Tracking">التتبّع</h3>
+          <ul>
+            <li>
+              <b data-en="Containers">الحاويات</b
+              ><span data-en="From port to warehouse, with dates and landed cost">من الميناء إلى المستودع، بالتواريخ والتكلفة الواصلة</span>
+            </li>
+            <li><b data-en="Shipments">الشحنات</b><span data-en="Status visible to sales and to the customer">الحالة ظاهرة للمبيعات وللعميل</span></li>
+            <li>
+              <b data-en="Batches and lots">الدفعات والتشغيلات</b><span data-en="Which batch went to whom, and its expiry">أي دفعة ذهبت لمن، وتاريخ انتهائها</span>
+            </li>
+            <li><b data-en="Collections">التحصيل</b><span data-en="Due, overdue and follow-up ownership">المستحق والمتأخر ومسؤول المتابعة</span></li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="Financial control">الضبط المالي</h3>
+          <ul>
+            <li>
+              <b data-en="Credit scoring">التقييم الائتماني</b
+              ><span data-en="A limit and score per customer that hold risky orders">حدّ ودرجة لكل عميل يعلّقان الطلبات عالية المخاطر</span>
+            </li>
+            <li><b data-en="Approval matrix">مصفوفة الاعتمادات</b><span data-en="By amount, department and document type">بحسب المبلغ والقسم ونوع المستند</span></li>
+            <li><b data-en="Role-based access">الصلاحيات بحسب الدور</b><span data-en="Screens, fields and records">على مستوى الشاشة والحقل والسجل</span></li>
+            <li><b data-en="Audit trail">سجل التدقيق</b><span data-en="Who changed what, and when">من عدّل ماذا، ومتى</span></li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="Integration">التكامل</h3>
+          <ul>
+            <li><b data-en="ZATCA Fatoora">منصة «فاتورة»</b><span data-en="Phase 2 e-invoicing">الفوترة الإلكترونية، المرحلة الثانية</span></li>
+            <li><b data-en="WhatsApp Business">واتساب للأعمال</b><span data-en="Invoices, statements and reminders">الفواتير والكشوف والتذكيرات</span></li>
+            <li><b data-en="SAP and other ERPs">SAP وأنظمة ERP الأخرى</b><span data-en="Group and subsidiary reporting">تقارير المجموعة والشركات التابعة</span></li>
+            <li><b data-en="Banks, stores and carriers">البنوك والمتاجر وشركات الشحن</b><span data-en="Through documented APIs">عبر واجهات API موثّقة</span></li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <h3 data-en="Bespoke development">التطوير الخاص</h3>
+          <ul>
+            <li>
+              <b data-en="Industry modules">موديولات قطاعية</b><span data-en="For operations the standard does not cover">لعمليات لا يغطيها النظام القياسي</span>
+            </li>
+            <li>
+              <b data-en="Customer and supplier portals">بوابات العملاء والمورّدين</b
+              ><span data-en="Orders, statements and documents">الطلبات والكشوف والمستندات</span>
+            </li>
+            <li><b data-en="Management dashboards">لوحات الإدارة</b><span data-en="One view per decision-maker">عرض واحد لكل صاحب قرار</span></li>
+            <li>
+              <b data-en="Websites and online stores">المواقع والمتاجر الإلكترونية</b><span data-en="Connected to stock and pricing">مرتبطة بالمخزون والتسعير</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

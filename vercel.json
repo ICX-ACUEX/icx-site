@@ -3,19 +3,178 @@
   "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services/management",
+      "destination": "/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/services/financial",
+      "destination": "/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/services/governance",
+      "destination": "/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/services/digital",
+      "destination": "/integration",
+      "permanent": false
+    },
+    {
+      "source": "/whatsapp-ai-agent",
+      "destination": "/ai",
+      "permanent": false
+    },
+    {
+      "source": "/virtual-office",
+      "destination": "/ai",
+      "permanent": false
+    },
+    {
+      "source": "/book-a-call",
+      "destination": "/diagnostic-session",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/diagnostic-session",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/services/management",
+      "destination": "/en/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/en/services/financial",
+      "destination": "/en/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/en/services/governance",
+      "destination": "/en/advisory",
+      "permanent": false
+    },
+    {
+      "source": "/en/services/digital",
+      "destination": "/en/integration",
+      "permanent": false
+    },
+    {
+      "source": "/en/whatsapp-ai-agent",
+      "destination": "/en/ai",
+      "permanent": false
+    },
+    {
+      "source": "/en/virtual-office",
+      "destination": "/en/ai",
+      "permanent": false
+    },
+    {
+      "source": "/en/book-a-call",
+      "destination": "/en/diagnostic-session",
+      "permanent": false
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/diagnostic-session",
+      "permanent": false
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/how-we-work",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/insights",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/insights/:slug",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/en",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     },
     {
       "source": "/_astro/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
