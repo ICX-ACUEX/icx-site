@@ -1,0 +1,15 @@
+# Addresses of the first demo that changed. Read by Cloudflare; fixed addresses go before patterns.
+/services/management /management 307
+/services/financial /financial 307
+/services/governance /governance 307
+/services/digital /digital 307
+/whatsapp-ai-agent /whatsapp-agent 307
+/book-a-call /diagnostic-session 307
+/en/services/management /en/management 307
+/en/services/financial /en/financial 307
+/en/services/governance /en/governance 307
+/en/services/digital /en/digital 307
+/en/whatsapp-ai-agent /en/whatsapp-agent 307
+/en/book-a-call /en/diagnostic-session 307
+/insights/:slug /insights 307
+/en/insights/:slug /en/insights 307

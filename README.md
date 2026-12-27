@@ -2,7 +2,7 @@
 
 Website for ICX (Ibtikarya Consulting Xcellence), in Arabic and English. Built from Satria's design "ICX - Website Demo, Alternative 5" and the sitemap of 26 December 2026 (draft for approval).
 
-Live address: https://icx.sa (also https://icx-site-demo.vercel.app)
+Address: https://icx.sa (demo: https://icx-site-demo.vercel.app)
 
 ## Run it
 
@@ -28,7 +28,7 @@ Node 22.23.4 or newer.
 
 Under "More" in the menu and in the footer (Satria's version of 26 December): About us `/about`, Management consulting `/management`, Financial consulting `/financial`, Governance `/governance`, Digital transformation and AI `/digital`, Virtual Office `/virtual-office`, WhatsApp AI agent `/whatsapp-agent`, How we work `/how-we-work`, Insights `/insights`, Contact `/contact`, and in the footer Privacy Policy `/privacy` and Terms of Use `/terms`; each also under `/en`.
 
-The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-ai-agent`, `/book-a-call`, `/insights/…`) redirect to the new page (`vercel.json`).
+The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-ai-agent`, `/book-a-call`, `/insights/…`) redirect to the new page (`public/_redirects`).
 
 ## Where things are
 
@@ -46,7 +46,7 @@ The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-
 ## Smoothness
 
 - The animated background is drawn only while it is on screen, at about 30 frames a second and at most 1.5x pixel density, and not while the tab is hidden (`site.js`). Decorative CSS animations pause while their section is off screen (`perf.js`).
-- Styles and scripts are loaded with a content hash in their address (`?v=…`, `Base.astro`) and kept by the browser for a year (`vercel.json`): a revisit loads nothing again unless a file changed. Pages themselves are checked with the server on each visit and come back as "not modified" when unchanged; Back and Forward show the page from memory.
+- Styles and scripts are loaded with a content hash in their address (`?v=…`, `Base.astro`) and kept by the browser for a year (`public/_headers`): a revisit loads nothing again unless a file changed. Pages themselves are checked with the server on each visit and come back as "not modified" when unchanged; Back and Forward show the page from memory.
 - When the pointer rests on a link, Chrome and Edge prepare that page in advance (speculation rules in `Base.astro`), so it opens at once.
 - The demos the script draws have a shimmering placeholder of the same size until they appear, and a thin gold bar shows at the top if a page takes more than a moment to open.
 
@@ -63,7 +63,26 @@ To bring in a new version from Satria, compare his `index.html` section by secti
 
 ## Deploy
 
-The site is the Vercel project `icx-site-demo`, connected to this repository:
+icx.sa is hosted on Cloudflare Workers as static files (project `icx-site`), in the Cloudflare account that holds the icx.sa domain.
 
-- A push to `main` deploys to production: https://icx.sa and https://icx-site-demo.vercel.app.
-- A push to any other branch makes a preview deployment, so you can check a change first.
+| File | What it does |
+| --- | --- |
+| `wrangler.jsonc` | Project name, output folder, page addresses, 404 page |
+| `public/_redirects` | Redirects from the first demo's addresses |
+| `public/_headers` | Security headers, caching, and `noindex` on the temporary `workers.dev` address |
+| `.node-version` | Node version for the build |
+
+To test it locally the way Cloudflare serves it: `npm run build`, then `npx wrangler dev`.
+
+### Connect it once
+
+1. In Cloudflare: Workers & Pages, create a project from the GitHub repository `icx-site`. Name `icx-site`, production branch `main`, build command `npm run build`, deploy command `npx wrangler deploy`.
+2. Check the site on its `workers.dev` address.
+3. Export the DNS records as a backup, then add `icx.sa` as a custom domain of the project. If Cloudflare reports a conflict, delete the `icx.sa` A record (the old site) and add it again. Leave every other record alone: they carry the e-mail and domain verification.
+4. Keep the `www` CNAME to `icx.sa` and add a redirect rule from `www.icx.sa` to `https://icx.sa`. `_redirects` cannot do this.
+
+After that, a push to `main` deploys to https://icx.sa.
+
+### Vercel
+
+The Vercel project `icx-site-demo` still deploys `main` to https://icx-site-demo.vercel.app (`vercel.json`). Until it is retired, change redirects and headers in both places.

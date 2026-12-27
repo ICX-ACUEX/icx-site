@@ -1,0 +1,32 @@
+# Read by Cloudflare. If two rules set the same header, the values are joined, so each path below sets Cache-Control once.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Pages load these with a content hash (?v=...), so a changed file gets a new address.
+/assets/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# The temporary address stays out of search engines; icx.sa does not.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
