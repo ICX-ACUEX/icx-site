@@ -2,7 +2,7 @@
 
 Website for ICX (Ibtikarya Consulting Xcellence), in Arabic and English. Built from Satria's design "ICX - Website Demo, Alternative 5" and the sitemap of 26 December 2026 (draft for approval).
 
-Demo: https://icx-site-demo.vercel.app
+Live address: https://icx.sa (also https://icx-site-demo.vercel.app)
 
 ## Run it
 
@@ -54,16 +54,16 @@ The English pages are made at build time the way Satria's script did it in the b
 
 To bring in a new version from Satria, compare his `index.html` section by section with the files in `src/markup/`. The only changes made to his markup: each page is its own file and marked as shown (`class="page on"`), the language button is a link, and the e-mail, phone and year are `{{placeholders}}` filled from `src/config.ts`.
 
-## Before the site goes live on icx.sa
+## To confirm with ICX
 
 - Check with ICX: the "Odoo partner" claim, the eight AI agents, the Gartner and Prosci figures, the commercial registration and VAT numbers (from Satria's README), and the WhatsApp number in `src/config.ts`, which receives the booking requests.
-- `demo: false` in `src/config.ts` lets search engines index the site; also set `SITE_URL=https://icx.sa` in the Vercel project.
+- `demo: false` in `src/config.ts` lets search engines index the site; its address, https://icx.sa, is set in `astro.config.mjs`.
 - The booking form sends nothing itself: it prepares a WhatsApp message that the visitor sends.
 - The video slot on the AI page waits for the real recording of the virtual office.
 
 ## Deploy
 
-The demo is the Vercel project `icx-site-demo`, connected to this repository:
+The site is the Vercel project `icx-site-demo`, connected to this repository:
 
-- A push to `main` deploys to https://icx-site-demo.vercel.app.
+- A push to `main` deploys to production: https://icx.sa and https://icx-site-demo.vercel.app.
 - A push to any other branch makes a preview deployment, so you can check a change first.

@@ -12,7 +12,7 @@ interface Props {
 }
 const { page } = Astro.props;
 const { lang, key } = page;
-const site = Astro.site ?? new URL('https://icx-site-demo.vercel.app');
+const site = Astro.site ?? new URL('https://icx.sa');
 const abs = (p: string) => new URL(p, site).href;
 /** JSON that is safe inside a script element. */
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');

@@ -9,8 +9,8 @@ export interface SiteConfig {
 }
 
 export const config: SiteConfig = {
-  /** Demo build: search engines are told not to index it. */
-  demo: true,
+  /** true tells search engines not to index the site. */
+  demo: false,
 
   /** WhatsApp number that receives booking requests: country code + number, digits only. Also used for the phone link. */
   whatsapp: '966546054565',

@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// The public address of the site. The demo runs on Vercel; set SITE_URL when
-// the site moves to icx.sa so canonical links and the sitemap follow it.
-const site = process.env.SITE_URL || 'https://icx-site-demo.vercel.app';
+// The public address of the site, used in canonical links and the sitemap.
+// SITE_URL overrides it.
+const site = process.env.SITE_URL || 'https://icx.sa';
 
 export default defineConfig({
   site,
