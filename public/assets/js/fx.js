@@ -24,6 +24,12 @@
   });
 
   /* slider on the home page, built from the four practice pages */
+  /* arrows are drawn (not the characters ‹ ›, which Arabic text flips on its own, so they ended up facing each
+     other); "previous" points back in the reading direction, and perf.css turns them around on Arabic pages */
+  const chevron = (way) =>
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' +
+    (way === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") +
+    '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const slideData = document.getElementById("fx-slides");
   const SLIDE_INFO = slideData ? JSON.parse(slideData.textContent) : [];
   const SLIDES = SLIDE_INFO.map((s) => s.page);
@@ -69,9 +75,9 @@
           '<a class="btn" href="' + href + '">' + (ar ? "اعرف المزيد" : "Learn more") + "</a></div></div></article>"
         );
       }).join("") +
-      '<div class="ctl"><button type="button" data-slide="prev" aria-label="' + (ar ? "السابق" : "Previous") + '">' + (ar ? "›" : "‹") + "</button>" +
+      '<div class="ctl"><button type="button" data-slide="prev" aria-label="' + (ar ? "السابق" : "Previous") + '">' + chevron("prev") + "</button>" +
       SLIDES.map((s, i) => '<button type="button" class="dot" data-slide="' + i + '" aria-label="' + (i + 1) + '"><u></u></button>').join("") +
-      '<button type="button" data-slide="next" aria-label="' + (ar ? "التالي" : "Next") + '">' + (ar ? "‹" : "›") + "</button></div>";
+      '<button type="button" data-slide="next" aria-label="' + (ar ? "التالي" : "Next") + '">' + chevron("next") + "</button></div>";
     show(at);
   }
   function show(i) {

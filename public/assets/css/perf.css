@@ -74,3 +74,9 @@
   #dayBar:empty, #msgs:empty, #office:empty, #feed:empty, #mxOut:empty { animation: none; }
   .icx-loading.go { transition: opacity 0.2s; transform: scaleX(1); }
 }
+
+/* Slider arrows on Home (drawn in fx.js): centred, and turned around on Arabic pages, where "previous" is on the
+   right and points right. */
+.fx-slider .ctl button[data-slide="prev"],
+.fx-slider .ctl button[data-slide="next"] { display: inline-grid; place-items: center; padding: 0; }
+[dir="rtl"] .fx-slider .ctl svg { transform: scaleX(-1); }
