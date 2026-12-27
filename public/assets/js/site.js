@@ -159,13 +159,6 @@ function draw(t) {
       if (c.k === "y") facet(x, c.x, c.y, R, [1, 2, -1], "rgba(227,167,47," + (w * 0.3 + near * 0.45) + ")");
       if (near > 0.05) facet(x, c.x, c.y, R, [2, 3, 4, -1], "rgba(255,255,255," + near * 0.08 + ")");
     });
-    const sx = ((t * 0.05) % (f.w + f.h * 1.2)) - f.h * 0.6;
-    x.strokeStyle = "rgba(227,167,47,.35)";
-    x.lineWidth = 2;
-    x.beginPath();
-    x.moveTo(sx, f.h);
-    x.lineTo(sx + f.h / Math.tan(Math.PI / 3), 0);
-    x.stroke();
   });
 }
 let resizing = 0;

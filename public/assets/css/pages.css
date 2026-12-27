@@ -50,3 +50,7 @@
 }
 @media(max-width:520px){.nav .r .btn{display:none}}
 @media(max-width:900px){html .nav .r #sound-toggle{position:static!important;width:38px!important;height:38px!important;flex:none;box-shadow:none!important;background:transparent!important}}
+[dir="rtl"] *,[dir="rtl"] *::before,[dir="rtl"] *::after{letter-spacing:0!important}
+.fx-art i{display:none}
+.pg-art summary{list-style-position:inside}
+html[dir="rtl"] .feed{font-family:inherit;height:170px}
