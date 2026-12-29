@@ -11,5 +11,6 @@
 /en/services/digital /en/digital 307
 /en/whatsapp-ai-agent /en/whatsapp-agent 307
 /en/book-a-call /en/diagnostic-session 307
+/en/demo /demo/en 307
 /insights/:slug /insights 307
 /en/insights/:slug /en/insights 307

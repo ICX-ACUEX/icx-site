@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/en/demo",
+      "destination": "/demo/en",
+      "permanent": false
+    },
+    {
       "source": "/services/management",
       "destination": "/management",
       "permanent": false

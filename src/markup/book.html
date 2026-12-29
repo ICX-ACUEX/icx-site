@@ -24,7 +24,7 @@
           <span data-en="Or write to us:">أو راسلونا:</span> <b dir="ltr">{{email}}</b> · <b dir="ltr" id="telTxt">{{phone}}</b>
         </p>
       </div>
-      <form class="form rv" id="bookForm" novalidate>
+      <form class="form rv" id="bookForm" novalidate><input class="pg-hp" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="fg">
           <div class="f"><label for="fName" data-en="Your name">الاسم</label><input id="fName" name="name" required autocomplete="name" /></div>
           <div class="f"><label for="fCo" data-en="Company">الشركة</label><input id="fCo" name="company" required autocomplete="organization" /></div>
@@ -68,11 +68,10 @@
               نسخ النص
             </button>
           </div>
-          <small data-en="Nothing has been sent yet. The button opens WhatsApp with the text filled in; sending is completed there."
-            >لم يُرسَل شيء بعد. الزر يفتح واتساب والنص مكتوب، ويكتمل الإرسال هناك.</small
+          <small>{{bookNote}}</small
           >
         </div>
-      </form>
+      <p class="pg-note" id="bSent" role="status" hidden></p></form>
     </div>
   </section>
 </main>

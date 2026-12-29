@@ -54,3 +54,35 @@
 .fx-art i{display:none}
 .pg-art summary{list-style-position:inside}
 html[dir="rtl"] .feed{font-family:inherit;height:170px}
+
+/* second sweep */
+html .f select{-webkit-appearance:none;appearance:none;background:#0a1638 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c4d0ee' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:#eef2ff;padding-inline-end:38px}
+html[dir=rtl] .f select{background-position:left 14px center}
+.tick span{-webkit-backdrop-filter:blur(8px)}
+html[dir=rtl] .ey,html[dir=rtl] .demo-tag,html[dir=rtl] .notice .k,html[dir=rtl] .dk small{font-family:Montserrat,"IBM Plex Sans Arabic",sans-serif}
+html[dir=rtl] .ratio{direction:rtl;unicode-bidi:isolate}
+html[dir=rtl] .envtag{display:none}
+.pg-art summary{list-style:none}
+.pg-art summary::-webkit-details-marker{display:none}
+.pg-art summary h3:before{content:"\25B8";color:#e3a72f;display:inline-block;margin-inline-end:10px;font-size:.7em;transition:rotate .2s}
+html[dir=rtl] .pg-art summary h3:before{content:"\25C2"}
+.pg-art[open] summary h3:before{rotate:90deg}
+html[dir=rtl] .pg-art[open] summary h3:before{rotate:-90deg}
+#telTxt{white-space:nowrap}
+.pg-narrow h2+p{margin-top:18px}
+@media(min-width:901px){.wrap.pg-narrow{max-width:1180px}.wrap.pg-narrow>*{max-width:844px}.pg-cta .wrap.pg-narrow>.pg-btns{max-width:none}}
+@media(min-width:801px){footer .g{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}}
+@media(min-width:641px) and (max-width:960px){.reg th,.reg td{padding-inline:8px}.reg td{font-size:14px}.reg th:nth-child(2){width:34%}.reg th:nth-child(3){width:23%}.reg th:nth-child(4){width:27%}}
+h1,h2{text-wrap:balance}
+#card small[dir=ltr]{white-space:nowrap}
+.dayt tr{opacity:.62}
+.btn:not(.ghost):not(.navy):after{opacity:.45}
+@media(max-width:600px){.opreg div:nth-child(n+2){display:none}.opreg{height:auto;min-height:96px;padding-block:6px}}
+@media(max-width:900px){html .prac-r{border:0}}
+@media(max-width:600px){#p-home #board{margin-inline:-20px;padding-inline:4px}#p-home #board .top,#p-home #board .opreg{margin-inline:10px}.opm .agc{font-size:15px}}
+@media(min-width:1340px){[dir="rtl"] #p-home .hero h1{font-size:40px}}
+
+/* footer social links */
+footer .soc{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}footer .soc a{display:inline-block}
+@media(max-width:600px){footer .g a:not(.soc a){display:block;padding-block:9px;line-height:26px}footer .soc a{display:inline-block;padding-block:9px;line-height:26px}}
+.pg-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%)}

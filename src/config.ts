@@ -6,6 +6,7 @@ export interface SiteConfig {
   whatsapp: string;
   phoneText: string;
   email: string;
+  emailCopy: boolean;
 }
 
 export const config: SiteConfig = {
@@ -20,4 +21,11 @@ export const config: SiteConfig = {
 
   /** Contact e-mail shown on the diagnostic session page and in the footer. */
   email: 'admin@icx.sa',
+
+  /**
+   * true also e-mails a copy of each form request to `email`, through FormSubmit (formsubmit.co, an outside service).
+   * Off: the forms only prepare a WhatsApp message. After turning it on, send one test from /contact and click the
+   * link in the activation e-mail; nothing is delivered before that.
+   */
+  emailCopy: false,
 };

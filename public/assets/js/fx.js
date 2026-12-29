@@ -90,7 +90,7 @@
   }
   function play() {
     clearInterval(timer);
-    if (!calm) timer = setInterval(() => slider.offsetParent && show(at + 1), 6000);
+    if (!calm) timer = setInterval(() => slider && slider.offsetParent && show(at + 1), 6000);
   }
 
   /* scroll progress */

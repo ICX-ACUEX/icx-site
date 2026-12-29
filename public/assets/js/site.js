@@ -1267,7 +1267,30 @@ function matrix() {
 }
 $("#mxRange")?.addEventListener("input", matrix);
 
-/* ---------- booking form: builds a WhatsApp message, sends nothing by itself ---------- */
+/* ---------- forms: a copy of every request goes to the ICX inbox, only when emailCopy is on (src/config.ts) ---------- */
+/* Delivery uses FormSubmit (formsubmit.co). The first request sends an activation e-mail to the inbox below;
+   it starts delivering only after the link in that e-mail is clicked. */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONFIG.email;
+const digits = (s) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (d) => d.charCodeAt(0) & 15);
+async function sendToInbox(subject, data, note) {
+  note.hidden = false;
+  note.textContent = T("جارٍ إرسال نسخة إلى بريدنا…", "Sending a copy to our inbox…");
+  try {
+    const r = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: "table", Page: location.href }, data)),
+    });
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    note.textContent = T("وصل طلبك إلى بريدنا.", "Your request has reached our inbox.");
+  } catch (e) {
+    note.textContent = T("تعذّر الإرسال إلى البريد. أرسل رسالتك عبر واتساب أو راسلنا على " + CONFIG.email, "We could not send it by email. Please use WhatsApp or write to " + CONFIG.email);
+  }
+}
+
+/* ---------- booking form: builds a WhatsApp message and e-mails a copy ---------- */
 $("#bookForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const v = (id) => $("#" + id).value.trim(),
@@ -1276,7 +1299,7 @@ $("#bookForm")?.addEventListener("submit", (e) => {
   let first = null;
   need.forEach((id) => {
     const el = $("#" + id),
-      bad = !v(id) || (id === "fTel" && v(id).replace(/\D/g, "").length < 9);
+      bad = !v(id) || (id === "fTel" && digits(v(id)).replace(/\D/g, "").length < 9);
     el.style.borderColor = bad ? "#d9534f" : "";
     el.setAttribute("aria-invalid", bad);
     if (bad) {
@@ -1300,7 +1323,7 @@ $("#bookForm")?.addEventListener("submit", (e) => {
     v("fCo") +
     "\n" +
     T("الجوال: ", "Mobile: ") +
-    v("fTel") +
+    digits(v("fTel")) +
     "\n" +
     T("القطاع: ", "Sector: ") +
     $("#fSec").value +
@@ -1312,6 +1335,10 @@ $("#bookForm")?.addEventListener("submit", (e) => {
   $("#waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
   $("#res").classList.add("on");
   $("#res").scrollIntoView({ behavior: "smooth", block: "center" });
+  if (CONFIG.emailCopy && !$("#fHp")?.value && msg !== $("#bookForm").dataset.sent) {
+    $("#bookForm").dataset.sent = msg;
+    sendToInbox("ICX website: diagnostic session, " + v("fName"), { Name: v("fName"), Company: v("fCo"), Mobile: digits(v("fTel")), Sector: $("#fSec").value, Topic: $("#fInt").value, Note: v("fNote") }, $("#bSent"));
+  }
 });
 if ($("#copyBtn")) $("#copyBtn").onclick = async () => {
   const b = $("#copyBtn");
@@ -1342,12 +1369,13 @@ if (moreBtn) {
   addEventListener("click", (e) => e.target.closest("#moreBtn") || closeMore());
   addEventListener("keydown", (e) => e.key === "Escape" && closeMore());
 }
-/* the contact form builds a WhatsApp message, like the booking form; it sends nothing by itself */
+/* the contact form opens WhatsApp with the message and e-mails a copy, like the booking form */
 $("#ctForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const v = (id) => $("#" + id).value.trim();
-  const bad = ["cName", "cTel", "cMsg"].filter((id) => !v(id) || (id === "cTel" && v(id).replace(/\D/g, "").length < 9));
-  ["cName", "cTel", "cMsg"].forEach((id) => $("#" + id).setAttribute("aria-invalid", bad.includes(id)));
+  const bad = ["cName", "cTel", "cMsg"].filter((id) => !v(id) || (id === "cTel" && digits(v(id)).replace(/\D/g, "").length < 9));
+  if (v("cMail") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("cMail"))) bad.push("cMail");
+  ["cName", "cTel", "cMsg", "cMail"].forEach((id) => $("#" + id).setAttribute("aria-invalid", bad.includes(id)));
   $("#cErr").hidden = !bad.length;
   if (bad.length) return $("#" + bad[0]).focus();
   const line = (ar, en, id) => (v(id) ? "\n" + T(ar, en) + v(id) : "");
@@ -1355,9 +1383,10 @@ $("#ctForm")?.addEventListener("submit", (e) => {
     T("السلام عليكم،", "Hello,") +
     line("الاسم: ", "Name: ", "cName") +
     line("الشركة: ", "Company: ", "cCo") +
-    line("الجوال: ", "Mobile: ", "cTel") +
+    (v("cTel") ? "\n" + T("الجوال: ", "Mobile: ") + digits(v("cTel")) : "") +
     line("البريد: ", "Email: ", "cMail") +
     line("الخدمة: ", "Service: ", "cSvc") +
     line("الرسالة: ", "Message: ", "cMsg");
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  if (CONFIG.emailCopy && !$("#cHp").value) sendToInbox("ICX website: enquiry, " + v("cName"), { Name: v("cName"), Company: v("cCo"), Mobile: digits(v("cTel")), email: v("cMail"), Service: v("cSvc"), Message: v("cMsg") }, $("#cSent"));
 });

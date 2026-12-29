@@ -23,6 +23,7 @@ import financialHtml from '../markup/financial.html?raw';
 import governanceHtml from '../markup/governance.html?raw';
 import digitalHtml from '../markup/digital.html?raw';
 import virtualOfficeHtml from '../markup/virtual-office.html?raw';
+import demoHtml from '../markup/demo.html?raw';
 import whatsappAgentHtml from '../markup/whatsapp-agent.html?raw';
 import howWeWorkHtml from '../markup/how-we-work.html?raw';
 import insightsHtml from '../markup/insights.html?raw';
@@ -51,6 +52,7 @@ export const PAGES = {
   governance: { path: 'governance', name: { ar: 'الحوكمة', en: 'Governance' } },
   digital: { path: 'digital', name: { ar: 'التحول الرقمي والذكاء الاصطناعي', en: 'Digital transformation and AI' } },
   'virtual-office': { path: 'virtual-office', name: { ar: 'المكتب الافتراضي', en: 'Virtual Office' } },
+  demo: { path: 'demo', name: { ar: 'تجربة المكتب الافتراضي', en: 'Virtual Office demo' } },
   'whatsapp-agent': { path: 'whatsapp-agent', name: { ar: 'وكيل واتساب الذكي', en: 'WhatsApp AI agent' } },
   'how-we-work': { path: 'how-we-work', name: { ar: 'كيف نعمل', en: 'How we work' } },
   insights: { path: 'insights', name: { ar: 'رؤى ومقالات', en: 'Insights' } },
@@ -74,6 +76,7 @@ const MARKUP: Record<PageKey, string> = {
   governance: governanceHtml,
   digital: digitalHtml,
   'virtual-office': virtualOfficeHtml,
+  demo: demoHtml,
   'whatsapp-agent': whatsappAgentHtml,
   'how-we-work': howWeWorkHtml,
   insights: insightsHtml,
@@ -93,9 +96,41 @@ const HOME_DESCRIPTION = {
   en: 'ICX, Ibtikarya Consulting Xcellence: management, financial and governance consulting, Odoo implementation and managed services, systems integration, and AI agents working inside company departments. Riyadh, Saudi Arabia.',
 };
 
-/** Page address in a language: Arabic is the default at "/", English lives under "/en". */
+/** What the two forms tell the visitor, with and without the e-mail copy (`emailCopy` in config.ts). */
+const FORM_TEXT = {
+  whatsapp: {
+    ar: {
+      contactSend: 'إرسال عبر واتساب',
+      contactNote: 'يفتح واتساب ورسالتك مكتوبة، ويتم الإرسال عند ضغط زر الإرسال هناك.',
+      bookNote: 'لم يُرسَل شيء بعد. الزر يفتح واتساب والنص مكتوب، ويكتمل الإرسال هناك.',
+    },
+    en: {
+      contactSend: 'Send by WhatsApp',
+      contactNote: 'This opens WhatsApp with your message filled in. It is sent when you press send there.',
+      bookNote: 'Nothing has been sent yet. The button opens WhatsApp with the text filled in; sending is completed there.',
+    },
+  },
+  emailCopy: {
+    ar: {
+      contactSend: 'إرسال',
+      contactNote: 'يُرسل طلبك إلى بريدنا، ويفتح واتساب ورسالتك جاهزة.',
+      bookNote: 'تُرسل نسخة من طلبك إلى بريدنا. والزر يفتح واتساب والنص مكتوب.',
+    },
+    en: {
+      contactSend: 'Send',
+      contactNote: 'Sends your request to our inbox and opens WhatsApp with your message ready.',
+      bookNote: 'A copy of your request goes to our inbox. The button opens WhatsApp with the text filled in.',
+    },
+  },
+};
+
+/**
+ * Page address in a language: Arabic is the default at "/", English lives under "/en". The demo is the exception:
+ * /demo and /demo/en, so the address is short to share (Ilham, 29 December 2026). /en/demo forwards there.
+ */
 export function pathFor(lang: Lang, key: PageKey): string {
   const p = PAGES[key].path;
+  if (key === 'demo') return lang === 'en' ? `/${p}/en` : `/${p}`;
   if (lang === 'en') return p ? `/en/${p}` : '/en';
   return `/${p}`;
 }
@@ -131,6 +166,7 @@ export function buildPage(lang: Lang, key: PageKey): BuiltPage {
     otherLang: other,
     otherName: other === 'en' ? 'English' : 'العربية',
     otherLabel: other === 'en' ? 'EN' : 'عربي',
+    ...FORM_TEXT[config.emailCopy ? 'emailCopy' : 'whatsapp'][lang],
   };
   const prepare = (html: string) => links(fill(localize(html, lang), vars), lang);
 

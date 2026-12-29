@@ -23,8 +23,10 @@ const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
  */
 const versioned = (p: string) =>
   `${p}?v=${createHash('sha256').update(readFileSync(join(process.cwd(), 'public', p))).digest('hex').slice(0, 10)}`;
-const styles = ['fonts', 'site', 'dark', 'fx', 'motion', 'pages', 'perf'].map((n) => versioned(`/assets/css/${n}.css`));
-const scripts = ['site', 'fx', 'motion', 'sound', 'perf'].map((n) => versioned(`/assets/js/${n}.js`));
+/** The Virtual Office demo is loaded on its own page only. */
+const demo = key === 'demo' ? ['virtual-office-demo'] : [];
+const styles = ['fonts', 'site', 'dark', 'fx', 'motion', 'pages', 'perf', ...demo].map((n) => versioned(`/assets/css/${n}.css`));
+const scripts = ['site', 'fx', 'motion', 'sound', 'perf', ...demo].map((n) => versioned(`/assets/js/${n}.js`));
 /** The fonts the top of the page needs first, so the text does not change shape as they arrive. */
 const fonts =
   lang === 'ar'
@@ -40,7 +42,7 @@ const speculation = {
   ],
 };
 
-const settings = `const CONFIG = ${json({ whatsapp: config.whatsapp, phoneText: config.phoneText, email: config.email })}, PATHS = ${json({ book: pathFor(lang, 'book'), ai: pathFor(lang, 'ai') })};`;
+const settings = `const CONFIG = ${json({ whatsapp: config.whatsapp, phoneText: config.phoneText, email: config.email, emailCopy: config.emailCopy })}, PATHS = ${json({ book: pathFor(lang, 'book'), ai: pathFor(lang, 'ai') })};`;
 
 const structured = {
   '@context': 'https://schema.org',
@@ -60,9 +62,10 @@ const structured = {
 };
 ---
 <!doctype html>
-<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} translate="no">
   <head>
     <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{page.title}</title>
     <meta name="description" content={page.description} />

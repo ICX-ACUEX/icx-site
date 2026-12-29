@@ -28,6 +28,8 @@ Node 22.23.4 or newer.
 
 Under "More" in the menu and in the footer (Satria's version of 26 December): About us `/about`, Management consulting `/management`, Financial consulting `/financial`, Governance `/governance`, Digital transformation and AI `/digital`, Virtual Office `/virtual-office`, WhatsApp AI agent `/whatsapp-agent`, How we work `/how-we-work`, Insights `/insights`, Contact `/contact`, and in the footer Privacy Policy `/privacy` and Terms of Use `/terms`; each also under `/en`.
 
+The Virtual Office demo is at `/demo` (Arabic) and `/demo/en` (English), linked from the Virtual Office page, the menu and the footer. It is the one page whose English address does not start with `/en`; `/en/demo` forwards to it.
+
 The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-ai-agent`, `/book-a-call`, `/insights/…`) redirect to the new page (`public/_redirects`).
 
 ## Where things are
@@ -40,6 +42,7 @@ The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-
 | How a page is built in each language | `buildPage` in `src/lib/site.ts`, used by `src/pages/[...slug].astro` and `src/layouts/Base.astro` |
 | Styles, fonts, logos | `public/assets/` (Satria's files, unchanged) |
 | Scripts: demos, effects, sound | `public/assets/js/` (Satria's files; `site.js`, `fx.js` and `sound.js` changed for separate pages, see the note at the top of each) |
+| Virtual Office demo, on its own page only | `public/assets/js/virtual-office-demo.js` (sample data at the top; `NAMES = false` shows job titles in place of the AI team's names), `public/assets/css/virtual-office-demo.css` (ours, 29 December 2026: a clickable copy of the real screens in place of Satria's chat demo) |
 | Page not found | `public/404.html` (Satria's) |
 | Smoothness: pausing animations off screen, demo placeholders, loading bar | `public/assets/css/perf.css`, `public/assets/js/perf.js` (ours, not Satria's) |
 
@@ -58,7 +61,7 @@ To bring in a new version from Satria, compare his `index.html` section by secti
 
 - Check with ICX: the "Odoo partner" claim, the eight AI agents, the Gartner and Prosci figures, the commercial registration and VAT numbers (from Satria's README), and the WhatsApp number in `src/config.ts`, which receives the booking requests.
 - `demo: false` in `src/config.ts` lets search engines index the site; its address, https://icx.sa, is set in `astro.config.mjs`.
-- The booking form sends nothing itself: it prepares a WhatsApp message that the visitor sends.
+- The two forms send nothing themselves: they prepare a WhatsApp message that the visitor sends. `emailCopy: true` in `src/config.ts` also e-mails a copy to admin@icx.sa through FormSubmit, an outside service. Before turning it on: agree it with ICX and approve the privacy page. After: send a test from `/contact` and click the link in the activation e-mail.
 - The video slot on the AI page waits for the real recording of the virtual office.
 
 ## Deploy
