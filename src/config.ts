@@ -7,6 +7,7 @@ export interface SiteConfig {
   phoneText: string;
   email: string;
   emailCopy: boolean;
+  social: { name: string; url: string }[];
 }
 
 export const config: SiteConfig = {
@@ -28,4 +29,16 @@ export const config: SiteConfig = {
    * e-mail is clicked, so if `email` changes, send one test from /contact and click the new link.
    */
   emailCopy: true,
+
+  /**
+   * ICX's social media pages, in the order they are shown: in the footer of every page, on the contact page, and in the
+   * company details that search engines read on the home page.
+   */
+  social: [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/icx-ksa/' },
+    { name: 'Instagram', url: 'https://www.instagram.com/icx_ksa/' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@icxksa' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@icx_ksa' },
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61598380852862' },
+  ],
 };

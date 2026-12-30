@@ -59,6 +59,7 @@ const structured = {
   address: { '@type': 'PostalAddress', addressLocality: 'Riyadh', addressCountry: 'SA' },
   areaServed: 'SA',
   knowsLanguage: ['ar', 'en'],
+  sameAs: config.social.map((s) => s.url),
 };
 ---
 <!doctype html>

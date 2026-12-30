@@ -37,7 +37,7 @@ The few addresses of the earlier demo that changed (`/services/…`, `/whatsapp-
 | What | Where |
 | --- | --- |
 | Page content, Arabic with the English in `data-en` (Satria's markup) | `src/markup/*.html`, one file per page, plus `nav.html` and `footer.html` |
-| Contact details (WhatsApp, phone, e-mail), demo switch | `src/config.ts` |
+| Contact details (WhatsApp, phone, e-mail), social media links, demo switch | `src/config.ts` |
 | Page addresses and menu names | `PAGES` in `src/lib/site.ts` |
 | How a page is built in each language | `buildPage` in `src/lib/site.ts`, used by `src/pages/[...slug].astro` and `src/layouts/Base.astro` |
 | Styles, fonts, logos | `public/assets/` (Satria's files, unchanged) |

@@ -168,7 +168,7 @@ export function buildPage(lang: Lang, key: PageKey): BuiltPage {
     otherLabel: other === 'en' ? 'EN' : 'عربي',
     ...FORM_TEXT[config.emailCopy ? 'emailCopy' : 'whatsapp'][lang],
   };
-  const prepare = (html: string) => links(fill(localize(html, lang), vars), lang);
+  const prepare = (html: string) => links(fill(localize(html, lang).replaceAll('{{social}}', socialLinks()), vars), lang);
 
   let main = prepare(MARKUP[key]);
   // The current page is marked in the menu (privacy and terms are only in the footer). The diagnostic session is
@@ -256,6 +256,10 @@ function links(html: string, lang: Lang): string {
 }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The links to ICX's social media pages, for {{social}}. */
+const socialLinks = () =>
+  config.social.map((s) => `<a href="${escape(s.url)}" target="_blank" rel="noopener">${escape(s.name)}</a>`).join('');
 
 /** Fills {{name}} with settings such as the e-mail and phone number. */
 function fill(html: string, vars: Record<string, string>): string {
