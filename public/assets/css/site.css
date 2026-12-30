@@ -191,7 +191,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px 10px 20px;
+  padding: 10px 16px;
   background: rgba(14, 38, 89, 0.62);
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
@@ -242,6 +242,65 @@ h2 {
 .nav .btn {
   font-size: 14.5px;
   padding: 10px 20px;
+}
+/* Laptop and desktop: equal columns on both sides keep the menu in the middle of the bar, in both languages. */
+@media (min-width: 1061px) {
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 16px;
+    width: min(1280px, calc(100% - 28px));
+  }
+  .nav .lg {
+    justify-self: start;
+    display: flex;
+  }
+  .nav .r {
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .nav #navList {
+    align-items: center;
+  }
+  .nav #navList > li > a,
+  .nav #navList > li > button {
+    display: block;
+    padding: 8px 11px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .nav .r .btn {
+    padding-inline: 16px;
+  }
+  /* The English names are longer, so they stand closer together. */
+  [dir="ltr"] .nav #navList {
+    gap: 2px;
+  }
+  [dir="ltr"] .nav #navList > li > a,
+  [dir="ltr"] .nav #navList > li > button {
+    padding-inline: 8px;
+  }
+  /* Kufam's Latin letters sit high: this puts the text in the middle of the button. */
+  [dir="ltr"] .nav .r .btn {
+    padding-block: 12px 8px;
+  }
+}
+/* Where the English menu does not fit in the middle, the gaps on both sides are equal instead. */
+@media (min-width: 1061px) and (max-width: 1260px) {
+  [dir="ltr"] .nav {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 0;
+  }
+  [dir="ltr"] .nav #navList {
+    gap: 0;
+  }
+  [dir="ltr"] .nav #navList > li > a,
+  [dir="ltr"] .nav #navList > li > button {
+    padding-inline: 7px;
+    font-size: 13.5px;
+  }
 }
 .mb {
   display: none;
