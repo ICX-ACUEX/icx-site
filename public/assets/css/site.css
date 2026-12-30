@@ -1060,6 +1060,16 @@ canvas.bg {
   fill: rgba(255, 255, 255, 0.78);
   font-size: 11.5px;
 }
+/* the phone arrangement (opInit in site.js) */
+.opm .phone .halo {
+  transform-origin: 180px 66px;
+}
+.opm .phone .agc {
+  font-size: 14px;
+}
+.opm .phone .lg text {
+  font-size: 12px;
+}
 .opreg {
   margin-top: 2px;
   background: #fff;

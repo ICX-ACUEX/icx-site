@@ -386,8 +386,31 @@ const HX = (cx, cy, r) =>
     .join(" ");
 const OPS = {};
 let OPW = [];
+/* Phones get their own arrangement: the ring shrinks to 6 to 8 px words on a small screen. Here one unit is about one
+   pixel, and each system stands above or below its department. Same parts and ids, so the events work on both. */
+const opPhone = matchMedia("(max-width: 600px)");
+const OPM = {
+  core: [180, 356, 54],
+  hub: [180, 66, 46],
+  r: 47,
+  nd: [[284, 244], [306, 356], [284, 514], [76, 514], [54, 356], [76, 244]],
+  gv: [[56, 66], [180, 138], [304, 66]],
+};
 function opInit() {
   if (!$("#opSvg")) return;
+  const ph = opPhone.matches,
+    core = ph ? OPM.core : [...OPC, 50],
+    hub = ph ? OPM.hub : [280, 64, 43],
+    nr = ph ? OPM.r : 41,
+    gp = OPG.map((g, i) => (ph ? OPM.gv[i] : [g[2], g[3]]));
+  $("#opSvg").setAttribute("viewBox", ph ? "0 -14 360 650" : "0 -14 560 622");
+  $("#opSvg").classList.toggle("phone", ph);
+  /* the point just outside a hexagon, on the way to another point */
+  const rim = (x, y, r, to) => {
+    const a = Math.atan2(to[1] - y, to[0] - x),
+      d = (r * 0.866) / Math.cos(a - (Math.round((a * 3) / Math.PI) * Math.PI) / 3) + 3;
+    return [x + d * Math.cos(a), y + d * Math.sin(a)];
+  };
   const P = (r, a) => [OPC[0] + r * Math.cos((a * Math.PI) / 180), OPC[1] - r * Math.sin((a * Math.PI) / 180)],
     L = (id, a, b) => {
       OPS[id] = [a[0], a[1], b[0], b[1]];
@@ -420,28 +443,46 @@ function opInit() {
           "</text>",
       )
       .join("");
-  const wOf = (s) => s.length * (LANG === "ar" ? 6.9 : 6.6) + 26,
+  const wOf = (s) => (ph ? s.length * 6.3 + 20 : s.length * (LANG === "ar" ? 6.9 : 6.6) + 26),
     XL = (i) => T(OPX[i][0], OPX[i][1]);
-  let s = '<circle class="ring" cx="280" cy="372" r="212"/>';
+  let s = ph ? "" : '<circle class="ring" cx="280" cy="372" r="212"/>';
+  const nd = OPA.map((a, i) => (ph ? OPM.nd[i] : P(114, a))),
+    exH = (i) => (XL(i).length > 1 ? (ph ? 42 : 46) : ph ? 26 : 28),
+    ex = OPA.map((a, i) => {
+      if (!ph) return P(212, a);
+      const w = Math.max(...XL(i).map(wOf)),
+        up = OPM.nd[i][1] < core[1];
+      return [Math.min(352 - w / 2, Math.max(8 + w / 2, nd[i][0])), nd[i][1] + (up ? -1 : 1) * (nr + 14 + exH(i) / 2)];
+    });
   /* links end at the edge of each shape, never under it */
   OPA.forEach((a, i) => {
     const horiz = a === 0 || a === 180,
       w = Math.max(...XL(i).map(wOf));
     OPW[i] = w;
+    if (ph) {
+      const n = nd[i],
+        up = ex[i][1] < n[1] ? -1 : 1;
+      s += L("c" + i, rim(n[0], n[1], nr, core), rim(...core, n)) + L("x" + i, [n[0], ex[i][1] - up * (exH(i) / 2 + 2)], [n[0], n[1] + up * (nr + 2)]);
+      return;
+    }
     s += L("c" + i, P(114 - 38.5, a), P(46.3, a));
     s += L("x" + i, P(212 - (horiz ? w / 2 + 3 : 19), a), P(114 + 38.5, a));
   });
   const wc = OPG.map((g) => wOf(T(g[0], g[1])));
-  s +=
-    L("b", [280, 319], [280, 167]) +
-    L("a", [280, 133], [280, 107]) +
-    L("g0", [242.4, 64], [OPG[0][2] + wc[0] / 2 + 3, 64]) +
-    L("g2", [317.6, 64], [OPG[2][2] - wc[2] / 2 - 3, 64]);
+  s += ph
+    ? L("b", [core[0], core[1] - core[2] - 3], [core[0], gp[1][1] + 16]) +
+      L("a", [core[0], gp[1][1] - 16], [core[0], hub[1] + hub[2] + 2]) +
+      L("g0", rim(...hub, gp[0]), [gp[0][0] + wc[0] / 2 + 3, gp[0][1]]) +
+      L("g2", rim(...hub, gp[2]), [gp[2][0] - wc[2] / 2 - 3, gp[2][1]])
+    : L("b", [280, 319], [280, 167]) +
+      L("a", [280, 133], [280, 107]) +
+      L("g0", [242.4, 64], [OPG[0][2] + wc[0] / 2 + 3, 64]) +
+      L("g2", [317.6, 64], [OPG[2][2] - wc[2] / 2 - 3, 64]);
   OPA.forEach((a, i) => {
-    const p = P(212, a),
+    const p = ex[i],
       w = OPW[i],
       ls = XL(i),
-      h = ls.length > 1 ? 46 : 28;
+      h = exH(i);
     s +=
       '<g class="ex" id="ex' +
       i +
@@ -459,14 +500,14 @@ function opInit() {
   });
   /* every department carries its own agent: the yellow marker on its corner */
   OPA.forEach((a, i) => {
-    const p = P(114, a),
-      bx = (p[0] + 35.5).toFixed(1),
-      by = (p[1] - 20.5).toFixed(1);
+    const p = nd[i],
+      bx = (p[0] + nr * 0.866).toFixed(1),
+      by = (p[1] - nr / 2).toFixed(1);
     s +=
       '<g class="nd" id="nd' +
       i +
       '"><polygon points="' +
-      HX(p[0], p[1], 41) +
+      HX(p[0], p[1], nr) +
       '"/>' +
       tx(p[0].toFixed(1), p[1], T(OPN[i][0], OPN[i][1]), 13) +
       '<circle class="bdr" cx="' +
@@ -486,33 +527,59 @@ function opInit() {
       '<g class="gv" id="gv' +
       i +
       '"><rect x="' +
-      (g[2] - wc[i] / 2).toFixed(1) +
+      (gp[i][0] - wc[i] / 2).toFixed(1) +
       '" y="' +
-      (g[3] - 14) +
+      (gp[i][1] - 14) +
       '" width="' +
       wc[i].toFixed(1) +
       '" height="28" rx="5"/>' +
-      tx(g[2], g[3], [T(g[0], g[1])], 12.5) +
+      tx(...gp[i], [T(g[0], g[1])], 12.5) +
       "</g>";
   });
   s +=
     '<g class="core"><polygon points="' +
-    HX(280, 372, 50) +
-    '"/><text x="280" y="371" text-anchor="middle" font-size="21">ERP</text><text x="280" y="388" text-anchor="middle" font-size="9">' +
+    HX(...core) +
+    '"/><text x="' +
+    core[0] +
+    '" y="' +
+    (core[1] - 1) +
+    '" text-anchor="middle" font-size="21">ERP</text><text x="' +
+    core[0] +
+    '" y="' +
+    (core[1] + (ph ? 18 : 16)) +
+    '" text-anchor="middle" font-size="' +
+    (ph ? 12 : 9) +
+    '">' +
     T("أي نظام مؤسسي", "any system") +
     "</text></g>";
   s +=
-    '<g class="ag" id="opAg"><circle class="halo" cx="280" cy="64" r="44"/><polygon points="' +
-    HX(280, 64, 43) +
+    '<g class="ag" id="opAg"><circle class="halo" cx="' +
+    hub[0] +
+    '" cy="' +
+    hub[1] +
+    '" r="' +
+    (hub[2] + 1) +
+    '"/><polygon points="' +
+    HX(...hub) +
     '"/>' +
-    tx(280, 64, T(["وكيل ذكي", "مخصّص"], ["Custom", "AI agent"]), 12.5) +
-    '</g><text class="agc" x="280" y="2" text-anchor="middle">' +
+    tx(hub[0], hub[1], T(["وكيل ذكي", "مخصّص"], ["Custom", "AI agent"]), 12.5) +
+    '</g><text class="agc" x="' +
+    hub[0] +
+    '" y="' +
+    (ph ? 6 : 2) +
+    '" text-anchor="middle">' +
     T("مركز معلومات المنشأة", "Company information centre") +
     "</text>";
   s +=
     '<g class="lg"><circle class="bd" cx="' +
-    T(388, 146) +
-    '" cy="596" r="5"/><text x="280" y="600" text-anchor="middle">' +
+    (ph ? T(280, 52) : T(388, 146)) +
+    '" cy="' +
+    (ph ? 622 : 596) +
+    '" r="5"/><text x="' +
+    core[0] +
+    '" y="' +
+    (ph ? 626 : 600) +
+    '" text-anchor="middle">' +
     T("وكيل ذكاء اصطناعي يعمل داخل الإدارة", "An AI agent working inside the department") +
     "</text></g>";
   s += '<circle id="opDot" r="5" fill="#E3A72F" opacity="0"><animateMotion id="opMo" dur="2s" repeatCount="indefinite" path="M0 0"/></circle>';
@@ -567,6 +634,13 @@ function opmodel() {
   while (reg.children.length > 3) reg.lastChild.remove();
   dT.push(setTimeout(opmodel, 4300));
 }
+/* a phone turned on its side, or a resized window: draw the other arrangement */
+opPhone.addEventListener("change", () => {
+  dT.forEach(clearTimeout);
+  dT.length = 0;
+  opInit();
+  opmodel();
+});
 /* the panel follows the pointer a little */
 (() => {
   const h = $(".hero"),

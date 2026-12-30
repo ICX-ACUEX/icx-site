@@ -45,6 +45,9 @@
   #msgs:empty,
   #office:empty { min-height: 320px; }
 }
+@media (max-width: 600px) {
+  #opSvg:empty { aspect-ratio: 360 / 650; }
+}
 @keyframes icx-skeleton {
   to { background-position: -150% 0; }
 }
