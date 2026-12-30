@@ -61,7 +61,7 @@ To bring in a new version from Satria, compare his `index.html` section by secti
 
 - Check with ICX: the "Odoo partner" claim, the eight AI agents, the Gartner and Prosci figures, the commercial registration and VAT numbers (from Satria's README), and the WhatsApp number in `src/config.ts`, which receives the booking requests.
 - `demo: false` in `src/config.ts` lets search engines index the site; its address, https://icx.sa, is set in `astro.config.mjs`.
-- The two forms send nothing themselves: they prepare a WhatsApp message that the visitor sends. `emailCopy: true` in `src/config.ts` also e-mails a copy to admin@icx.sa through FormSubmit, an outside service. Before turning it on: agree it with ICX and approve the privacy page. After: send a test from `/contact` and click the link in the activation e-mail.
+- The two forms prepare a WhatsApp message that the visitor sends, and e-mail a copy to admin@icx.sa through FormSubmit, an outside service (`emailCopy: true` in `src/config.ts`, turned on at ICX's request on 30 December 2026). Copies are delivered only after the link in FormSubmit's activation e-mail is clicked. The privacy page is still marked as a draft: ICX must approve it.
 - The video slot on the AI page waits for the real recording of the virtual office.
 
 ## Deploy
