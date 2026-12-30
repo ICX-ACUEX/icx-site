@@ -1271,14 +1271,18 @@ $("#mxRange")?.addEventListener("input", matrix);
 /* Delivery uses FormSubmit (formsubmit.co). The first request sends an activation e-mail to the inbox below;
    it starts delivering only after the link in that e-mail is clicked. */
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONFIG.email;
+const FORM_WAIT = 20000; // after 20 seconds without an answer, the visitor is told to use WhatsApp or write to us
 const digits = (s) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (d) => d.charCodeAt(0) & 15);
 async function sendToInbox(subject, data, note) {
   note.hidden = false;
   note.textContent = T("جارٍ إرسال نسخة إلى بريدنا…", "Sending a copy to our inbox…");
+  const limit = new AbortController();
+  const timer = setTimeout(() => limit.abort(), FORM_WAIT);
   try {
     const r = await fetch(FORM_ENDPOINT, {
       method: "POST",
       keepalive: true,
+      signal: limit.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(Object.assign({ _subject: subject, _template: "table", Page: location.href }, data)),
     });
@@ -1287,6 +1291,8 @@ async function sendToInbox(subject, data, note) {
     note.textContent = T("وصل طلبك إلى بريدنا.", "Your request has reached our inbox.");
   } catch (e) {
     note.textContent = T("تعذّر الإرسال إلى البريد. أرسل رسالتك عبر واتساب أو راسلنا على " + CONFIG.email, "We could not send it by email. Please use WhatsApp or write to " + CONFIG.email);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
